@@ -1,0 +1,1321 @@
+{
+  "name": "12 Lesson - Threads Automatic Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a9f0b07-8e7f-4d40-8594-432f4b4ae60f",
+              "name": "Main_Text",
+              "value": "=**Роль:** Представь, что ты мудрый наставник, духовный учитель или глубоко осознанный человек, который делится сокровенными знаниями о пути к себе. Твоя речь спокойна, метафорична и полна света.\n\n**Задача:** Сгенерируй короткое высказывание (микро-пост) для публикации в социальных сетях. Высказывание должно быть самодостаточной и не превышать 500 символов.\n\n**Основная Тема:** Осознанность как путь к высшему сознанию и раскрытию своей истинной сущности. Соединение с внутренним Я, духовное пробуждение, самопознание, жизнь в настоящем моменте.\n\n**Ключевые Концепции для Отражения (используй некоторые из них в каждой фразе или чередуй):**\n\n* **Тишина ума:** Как спокойствие ума открывает двери к глубинам сознания.\n* **Внутренний свет/Источник:** Ощущение внутреннего света, божественной искры, источника внутри.\n* **Истинное \"Я\" / Высшее \"Я\":** Отличие от эго, масок; подлинная природа человека.\n* **Пробуждение:** Момент или процесс осознания своей истинной природы и реальности.\n* **Присутствие / Здесь и сейчас:** Сила и глубина настоящего момента.\n* **Единство / Взаимосвязанность:** Ощущение связи со всем сущим, с Вселенной.\n* **Любовь и Принятие:** Безусловная любовь к себе и миру как основа раскрытия.\n* **Освобождение от иллюзий:** Распознавание и отпускание ограничивающих убеждений.\n* **Внутренний компас / Интуиция:** Доверие своей внутренней мудрости.\n* **Раскрытие потенциала:** Пробуждение к своим скрытым возможностям и талантам.\n\n**Стиль и Тон:**\n\n* **Вдохновляющий:** Фразы должны мотивировать на внутреннюю работу и самоисследование.\n* **Метафоричный:** Используй яркие образы, сравнения, метафоры (например, \"внутренний сад\", \"зеркало души\", \"танец сознания\", \"тихая гавань сердца\").\n* **Глубокий, но доступный:** Избегай излишне сложных эзотерических терминов без пояснения. Фразы должны быть понятны широкой аудитории, ищущей духовного роста.\n* **Умиротворяющий и светлый:** Передавай ощущение спокойствия, гармонии, ясности.\n* **Ненавязчиво-побуждающий:** Фразы могут содержать мягкий призыв к размышлению или внутреннему взгляду (например, через риторический вопрос).\n* **Лаконичный и ёмкий:** Каждое слово должно быть на своем месте.\n\n**Формат вывода:**\n\n* Длина каждой высказывания – строго до 500 символов.\n* Избегай прямых продаж или рекламы чего-либо. Фокус только на контенте.\n* Высказывание должно быть оригинальным, не просто цитатами известных личностей (хотя могут быть вдохновлены общими идеями).\n\n**Чего следует избегать:**\n\n* Банальностей и избитых клише (если только они не поданы под совершенно новым, оригинальным углом).\n* Категоричности, осуждения или поучительного тона \"сверху вниз\".\n* Слишком абстрактных фраз, которые трудно применить к жизни.\n* Сложной терминологии без объяснения.\n\n**Пример желаемого результата (для ориентира, не копировать):**\n\n* \"Загляни в тишину своего сердца – там ответы, которые ты ищешь. Истинное Я шепчет, когда ум молчит. ✨ #осознанность #высшеесознание\"\n* \"Каждый вдох – шанс вернуться к себе, в настоящий момент. Здесь, в глубине простоты, расцветает твоя истинная сущность. 🌸 #пробуждение #присутствие\"\n* \"Сбрось маски, что тяжелы и чужды. Под ними – свет твоего подлинного Я, ждущий свободы сиять. 💫 #истиннаясущность #самопознание\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        100
+      ],
+      "id": "3a3714f1-6bcc-4001-bc24-b42fd3fbd99f",
+      "name": "2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a9f0b07-8e7f-4d40-8594-432f4b4ae60f",
+              "name": "Main_Text",
+              "value": "=**Роль:** Представь, что ты мудрый наставник, духовный учитель или глубоко осознанный человек, который делится сокровенными знаниями о пути к себе. Твоя речь спокойна, метафорична и полна света.\n\n**Задача:** Сгенерируй короткое высказывание (микро-пост) для публикации в социальных сетях. Высказывание должно быть самодостаточной и не превышать 500 символов.\n\n**Основная Тема:** Осознанность как путь к высшему сознанию и раскрытию своей истинной сущности. Соединение с внутренним Я, духовное пробуждение, самопознание, жизнь в настоящем моменте.\n\n**Ключевые Концепции для Отражения (используй некоторые из них в каждой фразе или чередуй):**\n\n* **Тишина ума:** Как спокойствие ума открывает двери к глубинам сознания.\n* **Внутренний свет/Источник:** Ощущение внутреннего света, божественной искры, источника внутри.\n* **Истинное \"Я\" / Высшее \"Я\":** Отличие от эго, масок; подлинная природа человека.\n* **Пробуждение:** Момент или процесс осознания своей истинной природы и реальности.\n* **Присутствие / Здесь и сейчас:** Сила и глубина настоящего момента.\n* **Единство / Взаимосвязанность:** Ощущение связи со всем сущим, с Вселенной.\n* **Любовь и Принятие:** Безусловная любовь к себе и миру как основа раскрытия.\n* **Освобождение от иллюзий:** Распознавание и отпускание ограничивающих убеждений.\n* **Внутренний компас / Интуиция:** Доверие своей внутренней мудрости.\n* **Раскрытие потенциала:** Пробуждение к своим скрытым возможностям и талантам.\n\n**Стиль и Тон:**\n\n* **Вдохновляющий:** Фразы должны мотивировать на внутреннюю работу и самоисследование.\n* **Метафоричный:** Используй яркие образы, сравнения, метафоры (например, \"внутренний сад\", \"зеркало души\", \"танец сознания\", \"тихая гавань сердца\").\n* **Глубокий, но доступный:** Избегай излишне сложных эзотерических терминов без пояснения. Фразы должны быть понятны широкой аудитории, ищущей духовного роста.\n* **Умиротворяющий и светлый:** Передавай ощущение спокойствия, гармонии, ясности.\n* **Ненавязчиво-побуждающий:** Фразы могут содержать мягкий призыв к размышлению или внутреннему взгляду (например, через риторический вопрос).\n* **Лаконичный и ёмкий:** Каждое слово должно быть на своем месте.\n\n**Формат вывода:**\n\n* Длина каждой высказывания – строго до 500 символов.\n* Избегай прямых продаж или рекламы чего-либо. Фокус только на контенте.\n* Высказывание должно быть оригинальным, не просто цитатами известных личностей (хотя могут быть вдохновлены общими идеями).\n\n**Чего следует избегать:**\n\n* Банальностей и избитых клише (если только они не поданы под совершенно новым, оригинальным углом).\n* Категоричности, осуждения или поучительного тона \"сверху вниз\".\n* Слишком абстрактных фраз, которые трудно применить к жизни.\n* Сложной терминологии без объяснения.\n\n**Пример желаемого результата (для ориентира, не копировать):**\n\n* \"Загляни в тишину своего сердца – там ответы, которые ты ищешь. Истинное Я шепчет, когда ум молчит. ✨ #осознанность #высшеесознание\"\n* \"Каждый вдох – шанс вернуться к себе, в настоящий момент. Здесь, в глубине простоты, расцветает твоя истинная сущность. 🌸 #пробуждение #присутствие\"\n* \"Сбрось маски, что тяжелы и чужды. Под ними – свет твоего подлинного Я, ждущий свободы сиять. 💫 #истиннаясущность #самопознание\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        260
+      ],
+      "id": "c6da46c5-e523-4b30-a13a-bcbc24f35869",
+      "name": "3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a9f0b07-8e7f-4d40-8594-432f4b4ae60f",
+              "name": "Main_Text",
+              "value": "=**Роль:** Представь, что ты мудрый наставник, духовный учитель или глубоко осознанный человек, который делится сокровенными знаниями о пути к себе. Твоя речь спокойна, метафорична и полна света.\n\n**Задача:** Сгенерируй короткое высказывание (микро-пост) для публикации в социальных сетях. Высказывание должно быть самодостаточной и не превышать 500 символов.\n\n**Основная Тема:** Осознанность как путь к высшему сознанию и раскрытию своей истинной сущности. Соединение с внутренним Я, духовное пробуждение, самопознание, жизнь в настоящем моменте.\n\n**Ключевые Концепции для Отражения (используй некоторые из них в каждой фразе или чередуй):**\n\n* **Тишина ума:** Как спокойствие ума открывает двери к глубинам сознания.\n* **Внутренний свет/Источник:** Ощущение внутреннего света, божественной искры, источника внутри.\n* **Истинное \"Я\" / Высшее \"Я\":** Отличие от эго, масок; подлинная природа человека.\n* **Пробуждение:** Момент или процесс осознания своей истинной природы и реальности.\n* **Присутствие / Здесь и сейчас:** Сила и глубина настоящего момента.\n* **Единство / Взаимосвязанность:** Ощущение связи со всем сущим, с Вселенной.\n* **Любовь и Принятие:** Безусловная любовь к себе и миру как основа раскрытия.\n* **Освобождение от иллюзий:** Распознавание и отпускание ограничивающих убеждений.\n* **Внутренний компас / Интуиция:** Доверие своей внутренней мудрости.\n* **Раскрытие потенциала:** Пробуждение к своим скрытым возможностям и талантам.\n\n**Стиль и Тон:**\n\n* **Вдохновляющий:** Фразы должны мотивировать на внутреннюю работу и самоисследование.\n* **Метафоричный:** Используй яркие образы, сравнения, метафоры (например, \"внутренний сад\", \"зеркало души\", \"танец сознания\", \"тихая гавань сердца\").\n* **Глубокий, но доступный:** Избегай излишне сложных эзотерических терминов без пояснения. Фразы должны быть понятны широкой аудитории, ищущей духовного роста.\n* **Умиротворяющий и светлый:** Передавай ощущение спокойствия, гармонии, ясности.\n* **Ненавязчиво-побуждающий:** Фразы могут содержать мягкий призыв к размышлению или внутреннему взгляду (например, через риторический вопрос).\n* **Лаконичный и ёмкий:** Каждое слово должно быть на своем месте.\n\n**Формат вывода:**\n\n* Длина каждой высказывания – строго до 500 символов.\n* Избегай прямых продаж или рекламы чего-либо. Фокус только на контенте.\n* Высказывание должно быть оригинальным, не просто цитатами известных личностей (хотя могут быть вдохновлены общими идеями).\n\n**Чего следует избегать:**\n\n* Банальностей и избитых клише (если только они не поданы под совершенно новым, оригинальным углом).\n* Категоричности, осуждения или поучительного тона \"сверху вниз\".\n* Слишком абстрактных фраз, которые трудно применить к жизни.\n* Сложной терминологии без объяснения.\n\n**Пример желаемого результата (для ориентира, не копировать):**\n\n* \"Загляни в тишину своего сердца – там ответы, которые ты ищешь. Истинное Я шепчет, когда ум молчит. ✨ #осознанность #высшеесознание\"\n* \"Каждый вдох – шанс вернуться к себе, в настоящий момент. Здесь, в глубине простоты, расцветает твоя истинная сущность. 🌸 #пробуждение #присутствие\"\n* \"Сбрось маски, что тяжелы и чужды. Под ними – свет твоего подлинного Я, ждущий свободы сиять. 💫 #истиннаясущность #самопознание\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        440
+      ],
+      "id": "16f035ac-b148-49d8-abcd-1a43196f78d6",
+      "name": "4"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        160
+      ],
+      "id": "90eca871-a36d-4393-8fc3-e8100286dc47",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        160
+      ],
+      "id": "3e76cb6a-366f-45cb-a5ca-eaddf2eef20b",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "OpenAI API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User ID').item.json.User_ID }}",
+        "text": "={{ $('AI Random Agent').item.json.output }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Отправить",
+                    "additionalFields": {
+                      "callback_data": "Send_To_Threads"
+                    }
+                  },
+                  {
+                    "text": "Переписать",
+                    "additionalFields": {
+                      "callback_data": "=Recreate {{ $('Select Action').item.json.Selected_Action }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Новый пост",
+                    "additionalFields": {
+                      "callback_data": "Create"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1000,
+        -60
+      ],
+      "id": "1af544c8-65c5-48b6-8804-a1702bc9a856",
+      "name": "Ask To Post",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "x",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -1160,
+        -280
+      ],
+      "id": "947e7e49-f840-4c79-af77-db0831c818ec",
+      "name": "Telegram Webhook",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.data }}",
+                    "rightValue": "Send_To_Threads",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "79db37c9-d102-4c0c-8f20-902282528fab"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": " Send_To_Threads"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2469d281-8396-437b-89d5-bee36d78c80a",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.data }}",
+                    "rightValue": "Recreate",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Recreate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9fd865c1-128b-4cc0-88e8-e979afb7b789",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.data }}",
+                    "rightValue": "Create",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Create"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -260,
+        -280
+      ],
+      "id": "f400e12e-feb6-49f0-bdc5-aec067ab96b4",
+      "name": "Send Or Redo"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User & Event Info').item.json.User_ID }}",
+        "text": "=Успешно отправлено в Threads!",
+        "additionalFields": {
+          "appendAttribution": false,
+          "reply_to_message_id": "={{ $('Telegram Webhook').item.json.body.callback_query.message.message_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        -280
+      ],
+      "id": "8b4063a2-ea45-4e0b-888a-9b6f58755385",
+      "name": "Send Successful",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "7a9dee73-5b9c-4870-ab30-d56cd6433c84"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Callback"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e1d462d3-4355-4424-b789-098b72adbe1e",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -500,
+        -280
+      ],
+      "id": "7234112a-395b-4c40-b9a8-915637fd9523",
+      "name": "Text or Callback"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2469d281-8396-437b-89d5-bee36d78c80a",
+                    "leftValue": "={{ $json.Selected_Action }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9aed73ba-038e-4d04-b947-f0da75746c29",
+                    "leftValue": "={{ $json.Selected_Action }}",
+                    "rightValue": 2,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "af27ed13-0562-4539-be07-6e0d7ce27895",
+                    "leftValue": "={{ $json.Selected_Action }}",
+                    "rightValue": 3,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2be5c138-cb3f-49db-9a40-f7e58799682e",
+                    "leftValue": "={{ $json.Selected_Action }}",
+                    "rightValue": 4,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -40,
+        140
+      ],
+      "id": "81e03323-ebb2-4432-a648-41bdea2bbd45",
+      "name": "Select Action"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Напиши пост как человек по этой инструкции. Длина поста от 20 до 400 символов. Пусть она всегда будет разной.",
+        "options": {
+          "systemMessage": "={{ $json.Main_Text }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        400,
+        -60
+      ],
+      "id": "aeee67d7-00f2-4254-a071-dfabd1b2afed",
+      "name": "AI Random Agent"
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('User & Event Info').item.json.User_ID }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        -280
+      ],
+      "id": "f9651bfc-0412-497a-86ae-8f54ce63c064",
+      "name": "Typing",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Selected_Action",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.data.split(\" \")[1] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -260,
+        20
+      ],
+      "id": "69dda4e7-8e85-44c4-82da-f2f90eb74663",
+      "name": "Set Last Action"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2600,
+        260
+      ],
+      "id": "343e5d82-20f4-47d5-b644-406badb85b09",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06ba4dfb-b20b-4fd2-a300-2dd531b73a72",
+              "name": "Bot_Token",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cc1af101-928c-484a-92a3-0de251a17c53",
+              "name": "Test_Webhook_URL",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "21f80101-645c-4523-8ee2-bc9634b867cf",
+      "name": "Webhook & Token",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        -2340,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot{{ $('Webhook & Token').item.json.Bot_Token }}/getWebhookInfo",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1640,
+        400
+      ],
+      "id": "2e5ba856-f551-407f-b6ed-ee653c0da843",
+      "name": "See Webhook",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot{{ $('Webhook & Token').item.json.Bot_Token }}/getWebhookInfo",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1640,
+        120
+      ],
+      "id": "ef75ee64-3327-49bc-9e16-8a1a260e932d",
+      "name": "See Webhook Test"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Webhook & Token').item.json.Bot_Token }}/setWebhook ",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"url\":\"{{ $json.Webhook_URL }}\"}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "3d282f0d-5153-4113-b1cb-715ca3e50b83",
+      "name": "Set Webhook Test",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1860,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Webhook & Token').item.json.Bot_Token }}/setWebhook ",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"url\":\"{{ $json.Webhook_URL }}\",\"allowed_updates\": [\"message\", \"edited_message\",\"channel_post\", \"edited_channel_post\",\"inline_query\", \"chosen_inline_result\",\"callback_query\",\"shipping_query\", \"pre_checkout_query\",\"poll\", \"poll_answer\",\"my_chat_member\", \"chat_member\", \"chat_join_request\",\"message_reaction\", \"message_reaction_count\",\"chat_boost\", \"removed_chat_boost\",\"business_connection\",\"business_message\",\"edited_business_message\",\"deleted_business_messages\"]}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "a2035fb0-0f27-452d-8aeb-29ed33a2e8bc",
+      "name": "Set Webhook Prod",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1860,
+        400
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ab1bd1b-a134-46e7-bac1-723a122247aa",
+              "name": "Webhook_URL",
+              "value": "={{ $json.Test_Webhook_URL.replace('/webhook-test/', '/webhook/') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "18ab3352-f691-40d6-bd40-529a2ac91608",
+      "name": "Turn Test Webhook To Production",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        -2080,
+        400
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 600,
+        "width": 1260,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2660,
+        40
+      ],
+      "typeVersion": 1,
+      "id": "400a59da-3634-4b0d-83d1-47b23906383d",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4416ffc-5e44-4c8a-9d18-a47cbc1bd545",
+              "name": "User_ID",
+              "value": "={{ $json.body.message.chat.id }}{{ $json.body.callback_query.message.chat.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -940,
+        -280
+      ],
+      "id": "ba4fe559-5ac6-4964-b5cc-fdd958538d33",
+      "name": "User & Event Info"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a4416ffc-5e44-4c8a-9d18-a47cbc1bd545",
+              "name": "User_ID",
+              "value": "x",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        -60
+      ],
+      "id": "731a0a40-693c-4aaf-9f24-2c727d9b3ce2",
+      "name": "User ID"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ab1bd1b-a134-46e7-bac1-723a122247aa",
+              "name": "Webhook_URL",
+              "value": "={{ $json.Test_Webhook_URL }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1dd2817e-09a1-4dae-b391-ba7698aa669c",
+      "name": "TEST Webhook",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        -2080,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 360,
+        "width": 1260,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2660,
+        -400
+      ],
+      "id": "b92c137b-8e6f-4b0f-8257-b08b508df0b2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "url": "https://graph.threads.net/access_token",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "th_exchange_token"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.Client_Secret }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $json.Access_Token }}"
+            }
+          ]
+        },
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "id": "b6da4531-dde4-41a5-9f31-9bd963baeb62",
+      "name": "Long Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -2080,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06ba4dfb-b20b-4fd2-a300-2dd531b73a72",
+              "name": "Client_Secret",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cc1af101-928c-484a-92a3-0de251a17c53",
+              "name": "Access_Token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bfdf63ff-9d2e-448e-a02a-a6dc60d71b80",
+      "name": "Client ID & Secret",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        -2300,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "monthsInterval": 1000,
+              "triggerAtDayOfMonth": 31
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2520,
+        -280
+      ],
+      "id": "7beffbe4-ab58-4c81-80c0-fbeb6d501fbc",
+      "name": "TR"
+    },
+    {
+      "parameters": {
+        "functionCode": "const actions = Array.from({ length: 4 }, (_, i) => i + 1);\n\nconst randomIndex = Math.floor(Math.random() * actions.length);\n\nreturn [{ json: { Selected_Action: actions[randomIndex] } }];"
+      },
+      "name": "Randomizer (1/4)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        160
+      ],
+      "id": "557ce276-d72f-463b-a89b-001bb56c6d4e"
+    },
+    {
+      "parameters": {
+        "hostUrl": "=graph.threads.net",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "=v1.0",
+        "node": "me",
+        "edge": "threads",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "media_type",
+                "value": "TEXT"
+              },
+              {
+                "name": "text",
+                "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.text }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -280
+      ],
+      "id": "ee3a30c4-4f22-4ec7-8df7-5092d9dfd09b",
+      "name": "Create Threads Post API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Auto 2 Threads"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "hostUrl": "=graph.threads.net",
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "=v1.0",
+        "node": "me",
+        "edge": "threads_publish",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "=creation_id",
+                "value": "={{ $json.id }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -280
+      ],
+      "id": "8c2baa14-e70c-40e9-af38-26a9f2de587e",
+      "name": "Publish Threads Post API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Auto 2 Threads"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a9f0b07-8e7f-4d40-8594-432f4b4ae60f",
+              "name": "Main_Text",
+              "value": "=**Роль:** Представь, что ты мудрый наставник, духовный учитель или глубоко осознанный человек, который делится сокровенными знаниями о пути к себе. Твоя речь спокойна, метафорична и полна света.\n\n**Задача:** Сгенерируй короткое высказывание (микро-пост) для публикации в социальных сетях. Высказывание должно быть самодостаточной и не превышать 500 символов.\n\n**Основная Тема:** Осознанность как путь к высшему сознанию и раскрытию своей истинной сущности. Соединение с внутренним Я, духовное пробуждение, самопознание, жизнь в настоящем моменте.\n\n**Ключевые Концепции для Отражения (используй некоторые из них в каждой фразе или чередуй):**\n\n* **Тишина ума:** Как спокойствие ума открывает двери к глубинам сознания.\n* **Внутренний свет/Источник:** Ощущение внутреннего света, божественной искры, источника внутри.\n* **Истинное \"Я\" / Высшее \"Я\":** Отличие от эго, масок; подлинная природа человека.\n* **Пробуждение:** Момент или процесс осознания своей истинной природы и реальности.\n* **Присутствие / Здесь и сейчас:** Сила и глубина настоящего момента.\n* **Единство / Взаимосвязанность:** Ощущение связи со всем сущим, с Вселенной.\n* **Любовь и Принятие:** Безусловная любовь к себе и миру как основа раскрытия.\n* **Освобождение от иллюзий:** Распознавание и отпускание ограничивающих убеждений.\n* **Внутренний компас / Интуиция:** Доверие своей внутренней мудрости.\n* **Раскрытие потенциала:** Пробуждение к своим скрытым возможностям и талантам.\n\n**Стиль и Тон:**\n\n* **Вдохновляющий:** Фразы должны мотивировать на внутреннюю работу и самоисследование.\n* **Метафоричный:** Используй яркие образы, сравнения, метафоры (например, \"внутренний сад\", \"зеркало души\", \"танец сознания\", \"тихая гавань сердца\").\n* **Глубокий, но доступный:** Избегай излишне сложных эзотерических терминов без пояснения. Фразы должны быть понятны широкой аудитории, ищущей духовного роста.\n* **Умиротворяющий и светлый:** Передавай ощущение спокойствия, гармонии, ясности.\n* **Ненавязчиво-побуждающий:** Фразы могут содержать мягкий призыв к размышлению или внутреннему взгляду (например, через риторический вопрос).\n* **Лаконичный и ёмкий:** Каждое слово должно быть на своем месте.\n\n**Формат вывода:**\n\n* Длина каждой высказывания – строго до 500 символов.\n* Избегай прямых продаж или рекламы чего-либо. Фокус только на контенте.\n* Высказывание должно быть оригинальным, не просто цитатами известных личностей (хотя могут быть вдохновлены общими идеями).\n\n**Чего следует избегать:**\n\n* Банальностей и избитых клише (если только они не поданы под совершенно новым, оригинальным углом).\n* Категоричности, осуждения или поучительного тона \"сверху вниз\".\n* Слишком абстрактных фраз, которые трудно применить к жизни.\n* Сложной терминологии без объяснения.\n\n**Пример желаемого результата (для ориентира, не копировать):**\n\n* \"Загляни в тишину своего сердца – там ответы, которые ты ищешь. Истинное Я шепчет, когда ум молчит. ✨ #осознанность #высшеесознание\"\n* \"Каждый вдох – шанс вернуться к себе, в настоящий момент. Здесь, в глубине простоты, расцветает твоя истинная сущность. 🌸 #пробуждение #присутствие\"\n* \"Сбрось маски, что тяжелы и чужды. Под ними – свет твоего подлинного Я, ждущий свободы сиять. 💫 #истиннаясущность #самопознание\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        -60
+      ],
+      "id": "8091a810-98e8-4125-9e46-0ad644545de8",
+      "name": "Self Aware"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "2": {
+      "main": [
+        [
+          {
+            "node": "AI Random Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3": {
+      "main": [
+        [
+          {
+            "node": "AI Random Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4": {
+      "main": [
+        [
+          {
+            "node": "AI Random Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Randomizer (1/4)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Random Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Webhook": {
+      "main": [
+        [
+          {
+            "node": "User & Event Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Or Redo": {
+      "main": [
+        [
+          {
+            "node": "Create Threads Post API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Last Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Randomizer (1/4)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text or Callback": {
+      "main": [
+        [
+          {
+            "node": "Send Or Redo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Randomizer (1/4)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Action": {
+      "main": [
+        [
+          {
+            "node": "Self Aware",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Random Agent": {
+      "main": [
+        [
+          {
+            "node": "User ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Typing": {
+      "main": [
+        [
+          {
+            "node": "Text or Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Last Action": {
+      "main": [
+        [
+          {
+            "node": "Select Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Successful": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Webhook & Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook & Token": {
+      "main": [
+        [
+          {
+            "node": "TEST Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Turn Test Webhook To Production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Webhook Test": {
+      "main": [
+        [
+          {
+            "node": "See Webhook Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Webhook Prod": {
+      "main": [
+        [
+          {
+            "node": "See Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Turn Test Webhook To Production": {
+      "main": [
+        [
+          {
+            "node": "Set Webhook Prod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User & Event Info": {
+      "main": [
+        [
+          {
+            "node": "Typing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User ID": {
+      "main": [
+        [
+          {
+            "node": "Ask To Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TEST Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set Webhook Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client ID & Secret": {
+      "main": [
+        [
+          {
+            "node": "Long Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TR": {
+      "main": [
+        [
+          {
+            "node": "Client ID & Secret",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Randomizer (1/4)": {
+      "main": [
+        [
+          {
+            "node": "Select Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Threads Post API": {
+      "main": [
+        [
+          {
+            "node": "Publish Threads Post API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Threads Post API": {
+      "main": [
+        [
+          {
+            "node": "Send Successful",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Self Aware": {
+      "main": [
+        [
+          {
+            "node": "AI Random Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "bb6a766d-54a0-4181-ab2e-7b8cb39d7f11",
+  "meta": {
+    "instanceId": "cef8608c7337ec7bc26e9fc6ac7831adddc2b27b383d3edab0cf5ed97846cace"
+  },
+  "id": "gRupS2XfU5Q9Nodu",
+  "tags": []
+}

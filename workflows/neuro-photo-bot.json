@@ -1,0 +1,5044 @@
+{
+  "name": "Neuro photo bot. Dev copy",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "file": "={{ $json.GIF_1 }}",
+        "additionalFields": {
+          "caption": "={{ $json.Message_1 }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2640,
+        920
+      ],
+      "id": "a22d4414-5f7f-430e-9636-985e8b14f736",
+      "name": "TG Instruction",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "12ac1f09-0338-4d00-b2d3-1bf5aa82b293",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Blocked",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1020,
+        1600
+      ],
+      "id": "d33584be-4613-4b3e-b426-43fa28ed8e01",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "016d9cde-7b4f-414e-b527-03e70bac6571",
+              "name": "Chat_ID",
+              "value": "={{ $json.body.callback_query.message.chat.id }}{{ $json.body.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "9c1488c2-fbc2-4c20-bbf6-99dc5497763f",
+              "name": "Username",
+              "value": "={{ $json.body.callback_query.message.chat.username }}{{ $json.body.message.chat.username }}",
+              "type": "string"
+            },
+            {
+              "id": "8c8a6b01-3212-458f-91e3-34d177344e0c",
+              "name": "First_Name",
+              "value": "={{ $json.body.callback_query.message.chat.first_name }}{{ $json.body.message.chat.first_name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -360,
+        1560
+      ],
+      "id": "bd559794-79ea-4546-b84b-d9365b4c17ff",
+      "name": "User Info"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Get User').item.json['Photosession Status'] }}",
+                    "rightValue": "=Collect Photos For Avatar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Collect Photos For Avatar"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2200,
+        1420
+      ],
+      "id": "0b48bbc3-6b95-4f21-8f69-c0dece9f1d56",
+      "name": "Photo Type"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "016d9cde-7b4f-414e-b527-03e70bac6571",
+              "name": "Photo_ID_For_Avatar",
+              "value": "={{ $('Telegram Webhook').item.json.body.message.photo.slice(-1)[0]['file_id']}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        1420
+      ],
+      "id": "b8d20e07-502a-49a6-92a3-19cd2bf9741e",
+      "name": "Photo and Massive IDs"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0bd6481-32f7-4964-81ca-f710188922bc",
+              "name": "GIF_1",
+              "value": "https://t.me/dfwefdxklwmfwejknfwrkjwn4dwelkck/434",
+              "type": "string"
+            },
+            {
+              "id": "355fb179-fe0f-413e-b4b7-e2a3f7996d0a",
+              "name": "Message_1",
+              "value": "=ИНСТРУКЦИЯ…\n\nЗагрузи 10 фото, чтобы обучить бота и тебе станет доступна генерация❤️\n\nВажные моменты:\n– Загрузи именно 10 фото. А не 5, 8 или 16\n– Используй крупный план своего лица/селфи, от дальних планов воздержись\n– На фото должен(-а) быть только ты без мам, бабушек и собак\n– Не используй фото с резкими эмоциями, максимум легкая улыбка\n– Прямая поза без наклонов головы и шеи\n– Хорошее освещение = качественный результат\n\nЗагрузить фото и обучить бота можно только один раз! Внимательно подойди к выбору фото и следуй инструкции!\n\nЕсли iPhone предлагает тебе «Конвертировать в JPEG» соглашайся)\n\nТеперь просто отправь 10 фото в бота ⬇️",
+              "type": "string"
+            },
+            {
+              "id": "3552898e-3d73-49af-b040-029a64f22564",
+              "name": "Photo_ID",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.photo.slice(-1)[0]['file_id']}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2420,
+        920
+      ],
+      "id": "62cf6cc2-aefd-4d0e-b43b-fd66562a6b97",
+      "name": "Media & Photo ID"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "text": "=Мы начали генерацию твоего Аватара 💛\n\nПримерное время ожидания 8-12 минут ",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3480,
+        1320
+      ],
+      "id": "fc238481-290b-48ab-aa84-1c3fe2666789",
+      "name": "Send Generation Start",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/files",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "content",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4800,
+        1140
+      ],
+      "id": "b3d5ab2d-879a-4928-bc94-64dd11fb2378",
+      "name": "Push ZIP to Replicate"
+    },
+    {
+      "parameters": {
+        "url": "https://api.replicate.com/v1/models/ostris/flux-dev-lora-trainer/versions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6040,
+        1160
+      ],
+      "id": "a12e0dc9-cecb-46fb-9475-7a09086d02c7",
+      "name": "Get Training ID"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.replicate.com/v1/models/ostris/flux-dev-lora-trainer/versions/{{ $json.results[0].id }}/trainings",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"destination\": \"{{ $('Get User Information').item.json.username }}/{{ $('Lora Name').first().json.Lora_Name }}\",\n  \"input\": {\n    \"input_images\": \"{{ $node[\"Push ZIP to Replicate\"].json[\"urls\"][\"get\"] }}\",\n    \"trigger_word\": \"ilpsbt\",\n    \"num_steps\": 1000,\n    \"learning_rate\": 1e-4\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6260,
+        1160
+      ],
+      "id": "35a2bb5b-f922-4761-8cc1-3e69308ac497",
+      "name": "Train A Model"
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "binaryPropertyName": "={{ Object.keys($binary).join(',') }}",
+        "fileName": "={{ $('Lora Name').first().json.Lora_Name }}.zip"
+      },
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.1,
+      "position": [
+        4580,
+        1140
+      ],
+      "id": "e070de2c-0680-4968-8cde-f72c883e9ed9",
+      "name": "Compression1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = {\n  binary: {}\n};\n\nitems.forEach((item, index) => {\n  const fileName = `file_${index + 1}.jpg`;\n\n  result.binary[fileName] = {\n    ...item.binary.data,\n    fileName, // 👈 вручную подставим имя файла\n    data: item.binary.data.data // не обязательно копировать base64\n  };\n});\n\nreturn [result];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4360,
+        1140
+      ],
+      "id": "574caa45-aa08-4985-bbeb-4eb5b3141717",
+      "name": "Combine Binary Files"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "=/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Command"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "af4074a5-d2a3-416f-b1fe-689ccad9435e",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Callback"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "852b5938-b20c-4c3a-a9c1-0c86f4477620",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.photo }}",
+                    "rightValue": "Photo",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d63ea79b-17e2-4c77-9f91-8fd4db4dca72",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1980,
+        1300
+      ],
+      "id": "7b4c4464-b128-43ae-97a3-7a08408114e2",
+      "name": "Event Type"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.urls.get }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4140,
+        2140
+      ],
+      "id": "75f3ac8f-7ef9-44ea-adb9-9b9b8cc57b52",
+      "name": "Get Image"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d831548-6f24-4edf-a276-d2f5fba2b8e0",
+              "leftValue": "={{ $('Get Result Model').item.json.status }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6900,
+        1160
+      ],
+      "id": "57d73cb7-190b-44c2-a87f-812e0544c12c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4360,
+        2140
+      ],
+      "id": "50bb8665-f545-45b5-8766-a264d32483fb",
+      "name": "Wait",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d831548-6f24-4edf-a276-d2f5fba2b8e0",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4580,
+        2140
+      ],
+      "id": "ac64040b-1ea0-45f5-9cc6-6fb4b2a6f465",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/predictions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"version\": \"{{ $('Get User').item.json.First_Avatar_Version }}\",\n  \"input\": {\n    \"prompt\": \"{{ $json.Prompt_Corrected }} {{ $('Get User').item.json.First_Avatar_Trigger }}\",\n    \"model\": \"dev\",\n    \"go_fast\": false,\n    \"lora_scale\": 1,\n    \"num_outputs\": 2,\n    \"aspect_ratio\": \"{{ $('Get User').item.json['Aspect Ratio'] }}\",\n    \"output_format\": \"png\",\n    \"guidance_scale\": 6,\n    \"output_quality\": 100,\n    \"prompt_strength\": 0.8,\n    \"disable_safety_checker\": true,\n    \"num_inference_steps\": 28\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3940,
+        2140
+      ],
+      "id": "f19943c9-7281-4e59-a3e1-baa828753b5f",
+      "name": "Start Image Generation"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "=Формат фото",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Фотмат фото"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b5da6b6d-f14c-4b2f-abb3-dad1e8818286",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "Случайный стиль",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Случайный стиль"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ebd088d1-3b9c-4114-a72e-3d24353fa763",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "Настройки",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Настройки"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "677b9a12-2068-4f29-a800-6430dc09a53d",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "Сообщество",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Сообщество"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7dd8fb1f-7009-47b6-b640-e2b222477f86",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Prompt"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2680,
+        1920
+      ],
+      "id": "1a3e9364-66b3-480a-9f66-32e4fea2db87",
+      "name": "Photo Type2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data }}",
+                    "rightValue": "=2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Send Instruction"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7bd916a0-b68f-488e-b318-ce8c52896ba7",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data }}",
+                    "rightValue": ":",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Set Format"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2200,
+        1120
+      ],
+      "id": "11f6aaae-c4ec-4bad-b51e-f589b56512a4",
+      "name": "Callback"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "text": "=Текущий формат фото - {{ $('Get User').item.json['Aspect Ratio'] }}\nВыбери формат для генерации ваших фото 📸",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "9:16",
+                    "additionalFields": {
+                      "callback_data": "9:16"
+                    }
+                  },
+                  {
+                    "text": "16:9",
+                    "additionalFields": {
+                      "callback_data": "16:9"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "1:1",
+                    "additionalFields": {
+                      "callback_data": "1:1"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2900,
+        1740
+      ],
+      "id": "2c969321-1ddf-4afd-87be-fcab7825b802",
+      "name": "Ask To Set Format",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Create a prompt"
+            },
+            {
+              "content": "=Create a detailed organic prompt for generating a high-quality realistic photo, using following information:\n\nUser input: {{ $json.User_Input }} - this is the main idea of photo, make this more detailed. This description is in priority,\n\nMain character description - {{ $('Person').item.json.Person }},\n\nUse this words in the prompt: \n\nnatural skin texture, true‑to‑life colours, film grain, subtle noise, photo artefacts, shot on iphone.\n\nUse this selecting only one suitable phrase in [] separated by |: \n\n[soft natural lighting | soft mellow daylight | warm natural light | night lighting, soft inside lighting, diffused light], \n\n[subtle shadows | shallow depth of field | diffused shadows], \n\n[realistic photography | amateur photography | realistic fashion photography |  cinematic composition | street‑style realism],\n\n[neutral earthy tones | soft warm vibe | vintage studio tone | minimalistic saturated colour block, deep colours], \n\n[realistic background blur | bokeh background | natural background | sharp background],\n\nIf in User Input there is a Shot Description - use it to create prompt. In no shot descripnion provided randomly select Сlose-up or Medium shot. \n\nAlways use word Photo instead of image. Delete all [] and \"\" from final prompt. \n\nIn answer write only final prompt in English in a plain text. \n",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        3380,
+        2140
+      ],
+      "id": "c7df47ec-162e-4154-9c4b-9d5e4a430f8a",
+      "name": "OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Neuro_Photo_bot_dev"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.replicate.com/v1/account",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5600,
+        1160
+      ],
+      "id": "a316e037-4efc-445a-8c8f-129b3a18acbb",
+      "name": "Get User Information"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.replicate.com/v1/models",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\t\n    \"owner\": \"{{ $json.username }}\",\t\n    \"name\": \"{{ $('Lora Name').first().json.Lora_Name }}\",\n    \"visibility\": \"private\",\t\n    \"hardware\": \"gpu-a100-large\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5820,
+        1160
+      ],
+      "id": "59ddab4c-fa79-40ac-ace9-df93ef7c4ccf",
+      "name": "Create Container Model"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Tokens And Accounts').item.json.Bot_Token }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $('User Info').item.json.Chat_ID }}\",\n  \"text\": \"Генерируем твое изображение 💛\",\n  \"reply_markup\": {\n    \"keyboard\": [\n      [\n        \"Формат фото\"\n      ],\n      [\n        \"Случайный стиль\"\n      ]\n    ],\n    \"resize_keyboard\": true,\n    \"one_time_keyboard\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3040,
+        2140
+      ],
+      "id": "70ab080b-8e5e-4a55-b218-706abadb8cc1",
+      "name": "Send Telegram with Reply Keyboard"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Tokens And Accounts').item.json.Bot_Token }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $('User Info').item.json.Chat_ID }}\",\n  \"text\": \"Генерируем твое изображение 💛\",\n  \"reply_markup\": {\n    \"keyboard\": [\n      [\n        \"Формат фото\"\n      ],\n      [\n        \"Случайный стиль\"\n      ]\n    ],\n    \"resize_keyboard\": true,\n    \"one_time_keyboard\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2900,
+        1920
+      ],
+      "id": "98b90273-4bd0-44d6-a184-cf2d1636be10",
+      "name": "Send Telegram with Reply Keyboard1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "ALTER TABLE public.\"Neuro_AI Photo Bot_Bot_Main\"\nADD CONSTRAINT user_id_primary PRIMARY KEY (\"ID\");\n-- если первичный ключ уже есть, но не UNIQUE:\n-- CREATE UNIQUE INDEX neuro_id_uindex ON public.\"Neuro_AI Photo Bot_Bot_Main\"(id);",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        20,
+        2100
+      ],
+      "id": "196cc9da-c532-41a6-baee-554d06bedb5b",
+      "name": "Set ID To Primary",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 880,
+        "width": 1540,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        1860
+      ],
+      "id": "f229cd0e-ffe3-4658-bb1f-0ece483a2fef",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "ID",
+              "value": "={{ $('User Info').item.json.Chat_ID }}"
+            }
+          ]
+        },
+        "options": {
+          "outputColumns": [
+            "*"
+          ],
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        800,
+        1600
+      ],
+      "id": "c511a81f-fd2b-449b-becd-451ebd29485a",
+      "name": "Get User",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').first().json.Chat_ID }}",
+            "Photosession Status": "Model Created",
+            "First_Avatar_Version": "={{ $('Get Result Model').item.json.output.version }}",
+            "First_Avatar_Trigger": "={{ $('Get Result Model').item.json.input.trigger_word }}",
+            "First_Avatar_Name": "Avatar_Name"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User_Description",
+              "displayName": "User_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        7120,
+        1160
+      ],
+      "id": "316667fc-fcbd-4e19-b67b-bad7e8a808b8",
+      "name": "Add Model To User",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Photos",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Photos"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Photo ID": "={{ $('Photo and Massive IDs').item.json.Photo_ID_For_Avatar }}",
+            "User_ID": "={{ $('User Info').item.json.Chat_ID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "User_ID",
+              "displayName": "User_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Photo ID",
+              "displayName": "Photo ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3060,
+        1520
+      ],
+      "id": "fc6a89d5-1e97-4476-be44-e49bb3581d0b",
+      "name": "Append Photo To Avatar Massive",
+      "executeOnce": false,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').item.json.Chat_ID }}",
+            "Photosession Status": "End Collecting Photos For Avatar"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3280,
+        1320
+      ],
+      "id": "5d619e71-e741-4996-980e-642e653baadc",
+      "name": "End Append Photo To Avatar Massive",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.replicate.com/v1/trainings/{{ $('Train A Model').item.json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Tokens And Accounts').first().json.Replicate_API_Token }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6480,
+        1160
+      ],
+      "id": "8e044089-4034-475e-aaa9-f5e235d8c3bf",
+      "name": "Get Result Model"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Get User').item.json['Photosession Status'] }}",
+                    "rightValue": "=Model Created",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Model Created"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2320,
+        1960
+      ],
+      "id": "b1a50788-f88e-4916-a68e-a66265194f8d",
+      "name": "Text Type"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').item.json.Chat_ID }}",
+            "Aspect Ratio": "={{ $('Telegram Webhook').item.json.body.callback_query.data }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2420,
+        1120
+      ],
+      "id": "f0108ad1-8ae0-4a22-904d-028dbfa9208c",
+      "name": "Set Aspect Ratio",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User Info').first().json.Chat_ID }}",
+        "text": "=Генерация твоего Аватара завершена\n\nОпиши фотографию текстом и я пришлю тебе результат",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7340,
+        1160
+      ],
+      "id": "701824ed-144e-4b92-8df9-05d835bac89a",
+      "name": "Send Model Trained",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        2520
+      ],
+      "id": "0331a9e9-57fa-4ad0-8e9b-0b4025b25b31",
+      "name": "When clicking ‘Test workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1kfpzxfefOsAh-II4twvIebdfCOKh9KY913T2b2irbMY",
+          "mode": "list",
+          "cachedResultName": "N8N - Neuro AI Photo Bot Photosession",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kfpzxfefOsAh-II4twvIebdfCOKh9KY913T2b2irbMY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Users",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kfpzxfefOsAh-II4twvIebdfCOKh9KY913T2b2irbMY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -200,
+        2520
+      ],
+      "id": "f2b0f2a1-1bcb-4c1f-9fe5-8970be6864cf",
+      "name": "Google Sheets",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $json.ID }}",
+            "Username": "={{ $json.Username }}",
+            "Current Tool": "Photosession",
+            "Date": "={{ $now }}",
+            "First_Avatar_Version": "={{ $json.Avatar_1_Version }}",
+            "First_Avatar_Name": "=",
+            "First_Avatar_Trigger": "={{ $json.Avatar_1_Trigger }}",
+            "Photosession Status": "={{ $json.Status }}",
+            "Photo IDs Array": "={{ $json['Photo IDs Array'] }}",
+            "Aspect Ratio": "={{ $json['Photo Format'] }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Photo IDs Array",
+              "displayName": "Photo IDs Array",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        20,
+        2520
+      ],
+      "id": "f9b5cb06-b35b-48f7-b175-f6585d2352b1",
+      "name": "Add User 2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "852b5938-b20c-4c3a-a9c1-0c86f4477620",
+                    "leftValue": "={{ $('Get User').item.json['Current Tool'] }}",
+                    "rightValue": "Photosession",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photosession"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Get User').item.json['Current Tool'] }}",
+                    "rightValue": "=Chat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Chat"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1620,
+        1600
+      ],
+      "id": "2be38f0d-609e-416e-837f-1b57490997b2",
+      "name": "Selected Tool"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "83ddb9ed-6ea6-498c-97d8-9da4ae2f3d27",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Start Command"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "=/tool",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Select Tool Command"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "af4074a5-d2a3-416f-b1fe-689ccad9435e",
+                    "leftValue": "={{ [\"Модель - Чат\", \"Модель - Фотосессия\"].includes($('Telegram Webhook').item.json.body.message.text)}}",
+                    "rightValue": "=",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Select Tool"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "852b5938-b20c-4c3a-a9c1-0c86f4477620",
+                    "leftValue": "=",
+                    "rightValue": "Photo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Other"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        540,
+        1540
+      ],
+      "id": "59441dd1-ecf3-4a1a-ad8b-172714a4072e",
+      "name": "Event Type Main"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').item.json.Chat_ID }}",
+            "Current Tool": "={{ $json.Tool }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1440,
+        1340
+      ],
+      "id": "240f29b9-a71d-431a-a067-3cc482459dc9",
+      "name": "Set Current Tool",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "file": "={{ $json.Photo_1 }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Поехали",
+                    "additionalFields": {
+                      "callback_data": "2"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "caption": "={{ $json.Message_1 }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1020,
+        1020
+      ],
+      "id": "6bcc2c93-c318-4683-b9f7-9d49fb7bc269",
+      "name": "Start Message2",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0bd6481-32f7-4964-81ca-f710188922bc",
+              "name": "Photo_1",
+              "value": "https://t.me/dfwefdxklwmfwejknfwrkjwn4dwelkck/433",
+              "type": "string"
+            },
+            {
+              "id": "355fb179-fe0f-413e-b4b7-e2a3f7996d0a",
+              "name": "Message_1",
+              "value": "=Привет! Давай знакомиться 😊\nЯ Admin, создатель AI Photo Bot.\n\nAI Photo Bot — это нейросеть, которая создаёт крутые фото с вашим лицом, отражает лучшие черты и раскрывает творческий потенциал!\n\nГотов приступить к фотосессии?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        1020
+      ],
+      "id": "15376231-42e4-4b22-9b26-75affcfadc1e",
+      "name": "Media "
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').item.json.Chat_ID }}",
+            "Username": "={{ $('User Info').item.json.Username }}",
+            "Current Tool": "Photosession",
+            "Photosession Status": "Start",
+            "Date": "={{ $now }}",
+            "First_Avatar_Version": "=",
+            "First_Avatar_Name": "=",
+            "First_Avatar_Trigger": "=",
+            "Aspect Ratio": "1:1",
+            "User_Description": "Empty"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            },
+            {
+              "id": "User_Description",
+              "displayName": "User_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1620,
+        1020
+      ],
+      "id": "f584aed9-a8cb-42c9-8da3-97f78df6ea62",
+      "name": "Add User",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "text": "=Текущая {{ $('Telegram Webhook').item.json.body.message.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        1360
+      ],
+      "id": "8e9eb2a6-119a-43af-93a3-d57ea729e0e6",
+      "name": "Tool Selected",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "=Модель - Чат",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "71321914-9471-4f09-a49b-c1f82b32a3cd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Chat"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "852b5938-b20c-4c3a-a9c1-0c86f4477620",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+                    "rightValue": "Модель - Фотосессия",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photosession"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1020,
+        1360
+      ],
+      "id": "543383c5-2195-43bf-b1ad-999ca964ac89",
+      "name": "Selected Tool Switch"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Tokens And Accounts').first().json.Bot_Token }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $('User Info').item.json.Chat_ID }}\",\n  \"text\": \"Выберете модель\",\n  \"reply_markup\": {\n    \"keyboard\": [\n      [\n        \"Модель - Чат\"\n      ],\n      [\n        \"Модель - Фотосессия\"\n      ]\n    ],\n    \"resize_keyboard\": true,\n    \"one_time_keyboard\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        1180
+      ],
+      "id": "17878558-f976-4250-91b2-8bfbf021c712",
+      "name": "Ask Select Model"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0bd6481-32f7-4964-81ca-f710188922bc",
+              "name": "Tool",
+              "value": "Chat",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        1260
+      ],
+      "id": "40ccc512-b29c-4701-a224-22a23932e7e9",
+      "name": "Tool Var"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0bd6481-32f7-4964-81ca-f710188922bc",
+              "name": "Tool",
+              "value": "Photosession",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        1420
+      ],
+      "id": "b2b830ab-7f15-4431-99bc-0158071d2a40",
+      "name": "Tool Var1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "text": "=No",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2300,
+        2500
+      ],
+      "id": "90082d3a-0210-46ba-98e1-1dc47af6a3a5",
+      "name": "Reply To Text",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pinChatMessage",
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "messageId": "={{ $('Tool Selected').item.json.result.message_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1620,
+        1340
+      ],
+      "id": "2b037264-ec98-4747-b4e4-96121c526c6f",
+      "name": "Telegram",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "2c3839fb-2c52-44f4-b6e4-aa4f67eb2ee1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -600,
+        1560
+      ],
+      "id": "f65e30c4-f90b-4bc9-aca2-d253426f2458",
+      "name": "Telegram Webhook",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').item.json.Chat_ID }}",
+            "Photosession Status": "Collect Photos For Avatar"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2860,
+        920
+      ],
+      "id": "a62f5744-3939-437f-a620-4428a3ddca02",
+      "name": "Collect Photos For Avatar",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- 2. Только последние 100 записей (в будущем удобнее)\nSELECT *\nFROM \"Neuro_AI Photo Bot_Bot_Main\"\nORDER BY \"Date\" DESC\nLIMIT 100;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        460,
+        2100
+      ],
+      "id": "b344def9-fac6-4c95-ab91-8f18ec9ff254",
+      "name": "Show Table",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Структура таблицы Neuro_AI Photo Bot_Bot_Main\nSELECT\n    column_name        AS \"Column\",\n    data_type          AS \"Type\",\n    is_nullable        AS \"Nullable\",\n    column_default     AS \"Default\",\n    character_maximum_length AS \"Max len\"\nFROM information_schema.columns\nWHERE table_schema = 'public'                 -- или другой, если у вас не public\n  AND table_name  = 'Neuro_AI Photo Bot_Bot_Main' -- точное имя, с учётом регистра!\nORDER BY ordinal_position;\n",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        2100
+      ],
+      "id": "702798e0-79df-489b-b3b5-225c6ac8f743",
+      "name": "Show Table Structure",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE \"Neuro_AI Photo Bot_Bot_Main\"\nSET \"\" = 'Collect Photos For Avatar'\nWHERE \"ID\" = 6832375885;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        20,
+        2320
+      ],
+      "id": "c13bb9c4-ebf1-4751-b4df-bd205bfbd5c6",
+      "name": "Update Photosession Status",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM \"Neuro_AI Photo Bot_Bot_Main\"\nWHERE \"ID\" = 741695836;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        680,
+        2100
+      ],
+      "id": "902d7121-2d42-42af-8970-50082ca2bc7f",
+      "name": "Delete Row By ID",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE \"Neuro_AI Photo Bot_Bot_Main\"\nSET \"Photosession Status\" = 'Collect Photos For Avatar'\nWHERE \"ID\" = 741695836;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        460,
+        2320
+      ],
+      "id": "98bc4000-2a5a-4e1e-90ca-a0cb93d49647",
+      "name": "Update Photosession Status1",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "ID",
+              "value": "={{ $('User Info').item.json.Chat_ID }}"
+            }
+          ]
+        },
+        "options": {
+          "outputColumns": [
+            "*"
+          ],
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1240,
+        1020
+      ],
+      "id": "24ca6a06-c288-436d-ace5-38b776219bb0",
+      "name": "Get Users",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d696cb7c-fb72-47bb-b0da-b9ae36eb3f90",
+              "leftValue": "={{ $json.ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        1020
+      ],
+      "id": "be2a2afb-2f72-4f7f-ae28-3bd99d6099e9",
+      "name": "User Not Exists?"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE \"Neuro_AI Photo Bot_Bot_Photos\" (\n    \"User_ID\"       BIGSERIAL,\n    \"Photo ID\"      TEXT\n);",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -200,
+        1900
+      ],
+      "id": "87af6ab8-00bb-4f2f-b4cc-9482a29c40c2",
+      "name": "Set Table Photos Temp",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Структура таблицы Neuro_AI Photo Bot_Bot_Main\nSELECT\n    column_name        AS \"Column\",\n    data_type          AS \"Type\",\n    is_nullable        AS \"Nullable\",\n    column_default     AS \"Default\",\n    character_maximum_length AS \"Max len\"\nFROM information_schema.columns\nWHERE table_schema = 'public'                 -- или другой, если у вас не public\n  AND table_name  = 'Neuro_AI Photo Bot_Bot_Photos' -- точное имя, с учётом регистра!\nORDER BY ordinal_position;\n",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        1900
+      ],
+      "id": "cf08540f-c291-4410-9acb-38a16f020a2b",
+      "name": "Show Table Structure1",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COUNT(*) AS Photo_IDs_Count\nFROM   \"Neuro_AI Photo Bot_Bot_Photos\"\nWHERE  \"User_ID\" = {{ $('User Info').item.json.Chat_ID ?? 0 }};",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        1420
+      ],
+      "id": "9bf58441-9a59-491a-8358-d47a5b132520",
+      "name": "Get Photo IDs",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "ALTER TABLE \"Neuro_AI Photo Bot_Bot_Photos\" DROP CONSTRAINT \"user_id_primary_1\";",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        20,
+        1900
+      ],
+      "id": "f3dd9c64-96c6-4e9d-9016-b228df95c925",
+      "name": "Drop Primary",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DROP TABLE IF EXISTS \"Neuro_AI Photo Bot_Bot_Photos\";",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -420,
+        1900
+      ],
+      "id": "96c17dda-de2c-4097-adca-0cd230f04502",
+      "name": "Delete Table",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Photos",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Photos"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Photo ID": "={{ $('Photo and Massive IDs').item.json.Photo_ID_For_Avatar }}",
+            "User_ID": "={{ $('User Info').item.json.Chat_ID }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "User_ID",
+              "displayName": "User_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Photo ID",
+              "displayName": "Photo ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3060,
+        1320
+      ],
+      "id": "59b3dcc0-fba0-4ca1-bdd7-9669b402240b",
+      "name": "Append Last Photo To Avatar Massive",
+      "executeOnce": false,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d3b72222-f071-44d9-9c2a-3ae8aa117100",
+              "leftValue": "={{ $json.photo_ids_count }}",
+              "rightValue": 9,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        1420
+      ],
+      "id": "115499e0-0b71-4235-bf64-f6aff81866c9",
+      "name": "9 Images?"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Photos",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Photos"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "User_ID",
+              "value": "={{ $('User Info').first().json.Chat_ID }}"
+            }
+          ]
+        },
+        "options": {
+          "outputColumns": [
+            "*"
+          ],
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3980,
+        1320
+      ],
+      "id": "24246e87-a394-4cda-bbe7-b92840913613",
+      "name": "Get Photo IDs Rows",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        4180,
+        1320
+      ],
+      "id": "3e265739-5c67-4c44-8473-b475b39b0e2b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "operation": "deleteTable",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Photos",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Photos"
+        },
+        "deleteCommand": "delete",
+        "where": {
+          "values": [
+            {
+              "column": "User_ID",
+              "value": "={{ $('User Info').first().json.Chat_ID }}"
+            }
+          ]
+        },
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        7560,
+        1160
+      ],
+      "id": "30d338e9-2f7e-449f-8495-b731b1cb890e",
+      "name": "Delete Old IDs Rows In Table by User_ID ",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "ALTER TABLE \"Neuro_AI Photo Bot_Bot_Main\"\nDROP COLUMN IF EXISTS \"Photo IDs Array\";",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        680,
+        2320
+      ],
+      "id": "358ea677-995f-4a98-96d7-5d79aa394c95",
+      "name": "DELETE COLUMN",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json['Photo ID'] }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4260,
+        1540
+      ],
+      "id": "53f1d588-95a0-4f2e-97a0-90c9fb1caa3f",
+      "name": "Get Photos",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9eb1cd9c-d940-4fe4-9672-2bafc98321c9",
+              "name": "Bot_Token",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "17494687-ac91-4872-ba59-221966d42d54",
+              "name": "Replicate_API_Token",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "fcf84f12-c566-4a19-9faf-78477c5deca5",
+              "name": "Replicate_Folder_Name",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cc77f957-53b5-40a7-a855-1753162b4b89",
+              "name": "Image_API_Key",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -220,
+        1560
+      ],
+      "id": "812477df-edae-4af0-b646-e0d7e15334fb",
+      "name": "Tokens And Accounts"
+    },
+    {
+      "parameters": {
+        "amount": "=30"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        6680,
+        1160
+      ],
+      "id": "ed00326f-385f-43d9-88cc-3b3919f32af9",
+      "name": "Wait For Model To Be Generated",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE \"Neuro_AI Photo Bot_Bot_Main\" (\n    \"ID\"                   BIGSERIAL PRIMARY KEY,\n    \"Date\"                 TEXT,\n    \"Username\"             TEXT,\n    \"Current Tool\"         TEXT,\n    \"Photosession Status\"  TEXT,\n    \"Photo IDs Array\"      TEXT,\n    \"Aspect Ratio\"         TEXT,\n    \"First_Avatar_Version\" TEXT,\n    \"First_Avatar_Name\"    TEXT,\n    \"First_Avatar_Trigger\" TEXT\n);",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -200,
+        2100
+      ],
+      "id": "4d3d539e-eb47-4fba-aeb4-2148fd0352c7",
+      "name": "Set Table Main",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "prod-pumpy-bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- 2. Только последние 100 записей (в будущем удобнее)\nSELECT *\nFROM \"Neuro_AI Photo Bot_Bot_Photos\"\nORDER BY \"User_ID\" DESC\nLIMIT 100;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        460,
+        1900
+      ],
+      "id": "4546d96b-4232-4e4d-9cbf-0e38d330ed5d",
+      "name": "Show Table Temp",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('User Info').item.json.Chat_ID }}",
+        "media": {
+          "media": [
+            {
+              "media": "={{ $json.output[0] }}",
+              "additionalFields": {}
+            },
+            {
+              "media": "={{ $json.output[1] }}",
+              "additionalFields": {
+                "caption": "={{ $('Telegram Webhook').item.json.body.message.text }}"
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4800,
+        2020
+      ],
+      "id": "e9c6aee8-18a1-48c9-8cac-c413b5f1b58c",
+      "name": "Send Photo",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendMediaGroup",
+        "chatId": "=@vsewfndserbgndrlkfnawelfhsrngdrs",
+        "media": {
+          "media": [
+            {
+              "media": "={{ $json.output[0] }}",
+              "additionalFields": {}
+            },
+            {
+              "media": "={{ $json.output[1] }}",
+              "additionalFields": {
+                "caption": "={{ $('Telegram Webhook').item.json.body.message.text }}"
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4800,
+        2220
+      ],
+      "id": "92132764-b827-41c5-8872-521bfc323723",
+      "name": "Send Photo 2",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "retryOnFail": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "const actions = Array.from({ length: 10000 }, (_, i) => i + 0);\n\nconst randomIndex = Math.floor(Math.random() * actions.length);\n\nreturn [{ json: { Random_Number: actions[randomIndex] } }];"
+      },
+      "name": "Randomizer 10000",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        3640,
+        1320
+      ],
+      "id": "09a2f317-2152-4c06-9473-e70c189f3aa2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "843e4079-a7ca-4889-9b3a-983931814b8d",
+              "name": "Person",
+              "value": "={{ $('Get User').item.json.User_Description }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2480,
+        1960
+      ],
+      "id": "655f6814-ac65-4413-a352-cca04a815c25",
+      "name": "Person"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "ALTER TABLE \"Neuro_AI Photo Bot_Bot_Main\"\nADD COLUMN \"User_Description\" TEXT;\n",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -420,
+        2100
+      ],
+      "id": "03576e3d-c970-4ad3-979d-12dd4abc7109",
+      "name": "Add Column",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE \"Neuro_AI Photo Bot_Bot_Main\"\nSET \"User_Description\" = ' Female, 25, light brown hair, long, light brown hair, light blue eyes, light skin, light complexion, light complexion'\nWHERE \"ID\" = 741695836;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -420,
+        2320
+      ],
+      "id": "c288872c-97dd-4bf6-823f-8e3d4170ebc7",
+      "name": "Update User Description",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Write 5 absolutelly random words from bellow separated by comma in english.\n\nIn result write only words:\n\nforest necklace rose circuit gravity holiday_morning dive fable vacuum harmony city library locket thermal sail tar bluetooth horizon lightwave mint braid necklace nap wave hammer orbit clip torch boomerang quest cure thunder burgundy carriage comet query pilot practice coral cliff mansion basil lunch phone splash yard embrace cinema siren desert think saga memory jersey milestone oven ladder nest charm palladium quantum frisbee cascade search traffic_jam crimson trowel blanket triangle dreamscape wheel unlock faucet emerald notion street thrift burgundy search camera parade synergy plasmid wander chef emerald barcode socket scarf loyalty arch kite drill traffic_jam cloth tuna gadget kite neon pillow cricket tool oven lightwheel cricket suitcase pantheon orchard lamp dusk gopher pirate thermal prism flash muse tornado tool cello speaker biscuit climb cliff prawn proton jersey synergy bucket warp rover market dawn skirt wagon swan privacy magnet printer motorbikes cinema glacier salsa cashier delta vacuum bakery pixel travel diamond bistro caption stadium cliff peach seat kayak giggle museum cotton dagger subway keyboard bronze geyser tranquil polo garlic pillar flame quantum harpoon ladder wallet driver salmon arch laptop scarf red comb hostel cedar hatch tunnel binary eclipse tidy hobby garage_sale whisper highway crew verdant ketchup iceberg harvest market cyan pixel library honey thunder watcher snorkel clothesline keyboard capital rocket maple orchard violet bustle alarm engine cradle bronze breeze bucket thruster voyage summit fresco ladder chrome plum memory cradle dove planet harbor cabin sushi lighthouse practice bronze mist shoelace arena temple trophy wreath blanket galaxy fridge cathedral flux canyon sunset screwdriver saga magnet moor lamp haste gondola scarlet stadium mint stairs stirrer solar_eclipse cobweb cotton rest plane pizza handshake leap bronze crate pillow slate orchard bubble whisper zipper plough kettle juggle castle hammer swirl coastal wizard granite blizzard valley answer orchard tangent bracelet hammer quill pewter binary amber umbrella scarf neon bakery helium summit flint chroma yardstone olive whistle glacier fortress towel microwave nudge coral chair badge wagon oak filter onion maroon atlas drawer toaster beetle omen harmony oxide trumpet velvet panther sleet fractal mango sock circuit chirp nebula gossip canyon desert cradle ticket charger ledger tunnel cradle arrow bleach memento sunrise lantern algorithm pounce vanish banana galaxy plum orchard tarmac snooker handshake gymnasium brush comet broomyard silence carnival bronze aardvark token pulse solar lobby planner torch palette ladder polygon kiwi compass sparkle hamper galaxy camera radar breeze violin peach quest rushing fuzz meadow concert yoga cloth montage valley faith quiver bakery sachet fudge wharf compass cedar jubilant coral vent cane cinema maize quake quarry garland stadium query oxide melon cartoon zipper pine moment chestnut shovel adobe ketchup cascade whisper quark apex yacht orchard voyage window blanket salmon locket highway salmon prismatic glacier huddle violet scarf loaf picnic scooter ruby meringue vortex phone hammer banyan emerald winter gulf museum synergy camel compass wonder beacon castle ginger saloon orchard circuit ribbon volcano gumdrop novel mascara salmon whisper gingerbread noodle snorkel daffodil battery bacon vertex cushion glitch nozzle painter cider canyon peach elbow mulberry tutor dolphin archive velvet diamond sketch goose crest shrine octave locker mason cosmic noodle oyster tambourine herb geyser puzzle velvet orchard igloo falcon plume tangerine caravan wizard fiber engine chilli missile toga galaxy scuba hoodie radar enzyme coconut notebook ladle bamboo oxford drizzle scarlet drift bacon crater plasma canyon bamboo avocado corridor atlas trident summit glacier pancake kettle tangent circuit umbrella valley whistle pliers mustard apex tundra canyon lizard brochure honey cedar travel widget candor tractor prism pollen velvet juniper wallet jumbo canyon cider carbon magnet zodiac craft trailer piano jigsaw vortex fountain tuxedo daisy orchard zenith lasagna periscope wallet cactus fountain helmet glacier pixel velvet ident melody sunshine rodent panorama tofu rocket fuzz jellyfish sprinkle zephyr coin bracelet monsoon vinegar ripple fungus salmon mural nickel banner quill hood ranger cave portal jasmine voyage hacienda bayonet canoe herb atlas mustard podium canyon tumbler pyramid salmon lantern biscuit turret nebula elbow lavender icicle crumpet skein peach humid whisk tamarin crate lamp relish timber squirrel curtain ember lilac topaz cosmic arrow garlic honeydew hickory drizzle hammock screwdriver piston shrine magenta lecture wizard orbit ketchup goggle canyon quiver vortex ladle sponge muzzle comet yogurt mattress salute canyon bracket nebula timber melon rumble polygon chisel burgundy grove comet spiral ringtone prism rocket aqualung citadel orchard loom radar magma quasar library gladiator anchor cello cradle bangle nexus intake ember shuttle ramen pinchot plasma diesel silo odyssey radish sandal tarmac quiver microbe goblet jasper incisor mauve seaweed domino swamp canyon lilypad plywood magnet sandal galaxy plumboard copper yardstorm digital kite jaguar hammock anchor suede maize gimbal vortex glade banquet sentinel ketchup juniper muffler blossom tundra panda scooter terminal vineyard glimmer magma orchard donkey rucksack chaff psychic rainbow cabana canyon hazel spindle icebox velvet glacier tundra cherry lantern gulf pixel furnace plankton nebula artisan lapel summit outrigger photon trapeze mustard galaxy spigot tumble wallet python almond geyser kiosk tangerine docker prism salmon quasar hammock figment whistle nebula lattice diploma fiesta zeppelin penguin theater magma nursery filament brimstone zephyr keyboard taco yogurt summit gauntlet galaxy switchboard puzzle magma hamster dolphin rucksack jalapeño griddle avocado lullaby marigold brocade zipper magenta canyon donut jade axis chameleon ginger cobalt ripple garden bootstrap neon turbine oddity harbor lanyard medley vortex domino quill matrix gingerbread quasar zephyr cushion alchemy kerosene cascade trophy nebula lantern fjord pocket spinach gizzard bullion chalkboard avalanche gingerbread nebula plume hammock bacon telescope mosaic kangaroo turbine juniper pavilion monument laser scorpion snorkel handrail mandolin turbine sentinel canyon asteroid whistle pixie cottonwood galaxy gondola blueberry palisade nebula falcon palindrome sundial trellis melody plankton scooter meteor mitten gazebo tundra carnival velcro hedgehog blaze crater unicorn blueprint stapler oracle firefly gazebo percussion lattice elm oscillator lagoon tumbleweed jelly platter nebula quadrant prism kaleidoscope magma swivel rivet pharaoh thesaurus compass kale granite lathe tundra refinery tarragon petunia starlight chalice quadrant driftwood boomerang lacquer hammock primrose kaleido vector mosaic marzipan notepad hashtag skylight yo-yo scallop saxophone lichen omelet gladiator nebula sycamore tusk shackle arrowhead gumdrop quarto pancake rapture nebula origami wicket tapestry marlin jackal teapot quanta bumblebee spoonbill zucchini sidecar latte ginkgo semaphore daffodil larkspur macrame semaphore stalwart guava sandstorm permafrost yacht zeppelin sequoia catamaran panacea gumtree sandpiper walnut stalwart quartz avalanche snowflake euphorbia labyrinth stalemate whistle polaroid chrysanthemum aqueduct cartwheel gingerbread narwhal palindrome ramble tricolor firebrand barnacle windmill soundtrack palindrome zipper mandarin tapestry microscope whirlwind ellipsis hexadecimal starfish yardstick periscope chocolate labyrinth algorithm coconut marionette bulldozer stirrup chrysalis snorkel cornflower hazelnut raincoat willow parchment hammock avalanche kaleidoscope parabolic amphitheater bacterium meadowlark marshmallow periscope seahorse nebula sonar toboggan tireless chrysanthemum rendezvous silhouette tangerine undercurrent voltaic wristwatch yurt powderkeg catapult afterglow daybreak whirlwind hallmark polyhedron crystallize vulcanize wanderlust turnkey motherboard toffee dragonfly catkin gemstone nightfall peppermint blueberry cobblestone humdinger whirlpool journeyman snowdrift thunderbolt hairpin quadrangle compromise quarterback undersong espresso rainwater wintergreen ponytail octagon goldfish tenderfoot earthshine matchstick gooseberry cobweb breadfruit campfire driftwood underbrush freefall gooseflesh glowworm hovercraft lonesome paddlewheel playground quicksand narrowboat pelican shipwreck slipstream blister gemstone candlestick stovepipe thaw crossroad backsplash chaperone fiddlehead toothpick washrag spicebush bathrobe horseshoe spinnaker yellowtail rainmaker capsicum chuckwagon underpass boathouse bulwark zeppelin dovetail weathervane afterimage cornucopia workbench stethoscope ironclad skullcap sugarplum streetlamp kingfisher honeysuckle overcoat boomerang outsprint quarterdeck turtleback dishrag hemlock buttercup windflower parabola introspect overdrive earthquake bloodhound countertopsail pocketknife eightfold firestorm pigeonhole nationhood grandmother hairbrush klaxon moonlight waterfall",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        3120,
+        1920
+      ],
+      "id": "8abab62d-a23a-47d8-9e87-de8cda7d207a",
+      "name": "Random Words",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Neuro_Photo_bot_dev"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        4580,
+        1340
+      ],
+      "id": "17fc696b-be14-44a7-9543-30c6fa1cba68",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/fal-ai/moondream2/visual-query",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Key {{ $('Tokens And Accounts').first().json.Fal_AI_API_Key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"image_url\": \"{{ $json.image_url }}\",\n  \"query\": \"describe the main person in details - gender, how many years old (age), hair color, haircut, height, eye color, and other personal details. person have beard? person have glasses?. Do not describe other objects or clothing\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5000,
+        1540
+      ],
+      "id": "3388dd78-928e-4f01-bd66-5194abf8c89d",
+      "name": "Moondream"
+    },
+    {
+      "parameters": {
+        "url": "=https://queue.fal.run/fal-ai/moondream2/requests/{{ $('Moondream').item.json.request_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Key {{ $('Tokens And Accounts').first().json.Fal_AI_API_Key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5400,
+        1540
+      ],
+      "id": "0fb0d477-6405-4bce-8470-ab7ecdb88db6",
+      "name": "Get Description",
+      "alwaysOutputData": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const buffer = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst dataUri = `data:image/jpeg;base64,${buffer.toString('base64')}`;   // ⚑ jpeg!\nreturn [{ json: { image_url: dataUri } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4800,
+        1540
+      ],
+      "id": "af579cda-d092-4c6b-9e1b-f6f71b70475e",
+      "name": "Transform Binary Into Base 64"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5200,
+        1540
+      ],
+      "id": "c0ab368b-6357-414a-8bb3-78453319c11b",
+      "name": "Wait Image Analize",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        5400,
+        1160
+      ],
+      "id": "f4892df2-d858-4a8e-ab4b-f704a1f981ed",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        4800,
+        1340
+      ],
+      "id": "d35f2043-92f1-4a9a-970b-c42ffeb22aa1",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "operation": "deleteTable",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Photos",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Photos"
+        },
+        "deleteCommand": "delete",
+        "where": {
+          "values": [
+            {
+              "column": "User_ID",
+              "value": "=7647486003"
+            }
+          ]
+        },
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        680,
+        1900
+      ],
+      "id": "ae3cb5a9-e79c-4390-9bae-adfcf60e2916",
+      "name": "Delete Old IDs Rows In Temp Table by User_ID",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b8ee040a-7ec7-4996-8e00-bba141e03466",
+              "name": "Lora_Name",
+              "value": "=flux-lora-{{ $('User Info').first().json.Username.toLowerCase()}}-{{ $('Telegram Webhook').first().json.body.message.chat.id }}-{{ $('Telegram Webhook').first().json.body.message.date }}-{{ $json.Random_Number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3800,
+        1320
+      ],
+      "id": "f7d97f2f-7715-40d4-ae4e-757fbec60a07",
+      "name": "Lora Name"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ JSON.stringify($json.data) }}"
+            },
+            {
+              "content": "=Create detailed person description based on input. Do not include clothing description in prompt.\n\nIf the person does not have something, don't write it in the final description.\n\nIn answer write only final description in English as a plain text. ",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        5000,
+        1340
+      ],
+      "id": "44a79650-56b4-4054-976f-9b9217bf2e51",
+      "name": "Create Person Description",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Neuro_Photo_bot_dev"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "schema": {
+          "__rl": true,
+          "value": "public",
+          "mode": "list",
+          "cachedResultName": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Neuro_AI Photo Bot_Bot_Main",
+          "mode": "list",
+          "cachedResultName": "Neuro_AI Photo Bot_Bot_Main"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('User Info').first().json.Chat_ID }}",
+            "User_Description": "={{ JSON.stringify($json.message.content) }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Username",
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Current Tool",
+              "displayName": "Current Tool",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Photosession Status",
+              "displayName": "Photosession Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Aspect Ratio",
+              "displayName": "Aspect Ratio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Version",
+              "displayName": "First_Avatar_Version",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Name",
+              "displayName": "First_Avatar_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "First_Avatar_Trigger",
+              "displayName": "First_Avatar_Trigger",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "User_Description",
+              "displayName": "User_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "largeNumbersOutput": "numbers",
+          "replaceEmptyStrings": false
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        5400,
+        1340
+      ],
+      "id": "e3a9ec90-dc1b-48e5-817b-d28b27f71040",
+      "name": "Add User Description",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Параметры: замените :OLD_ID и :NEW_ID на нужные значения\nWITH src AS (\n    SELECT *\n    FROM   \"Neuro_AI Photo Bot_Bot_Main\"\n    WHERE  \"ID\" = 7647486003          -- ← какую строку копируем\n    LIMIT  1                       -- защита от дубликатов, если вдруг\n)\nINSERT INTO \"Neuro_AI Photo Bot_Bot_Main\" (\n    \"ID\",\n    \"Date\",\n    \"Username\",\n    \"Current Tool\",\n    \"Photosession Status\",\n    \"Aspect Ratio\",\n    \"First_Avatar_Version\",\n    \"First_Avatar_Name\",\n    \"First_Avatar_Trigger\",\n    \"User_Description\"\n)\nSELECT\n    1581665993         AS \"ID\",       -- ← новый ID\n    \"Date\",\n    \"Username\",\n    \"Current Tool\",\n    \"Photosession Status\",\n    \"Aspect Ratio\",\n    \"First_Avatar_Version\",\n    \"First_Avatar_Name\",\n    \"First_Avatar_Trigger\",\n    \"User_Description\"\nFROM src;\n",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        2320
+      ],
+      "id": "801421ae-ec8d-4f38-9262-5d54edcaeaff",
+      "name": "Duplicate Row Change ID",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE \"Neuro_AI Photo Bot_Bot_Main\"\nSET \"First_Avatar_Version\" = 'digiu/flux-lora--7647486003-1746969685-3044:f9562f50e61b807287fe4b7898919bd610a7beb1f8c15924689cbd77d084e029'\nWHERE \"ID\" = 1581665993;",
+        "options": {
+          "largeNumbersOutput": "numbers"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        -200,
+        2320
+      ],
+      "id": "f32773d0-2146-4f0d-ace9-35431320b92c",
+      "name": "Update User Model",
+      "credentials": {
+        "postgres": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "devel-neuro-photo-bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92307ca5-e2f3-4810-8d53-f2427428f4c5",
+              "name": "User_Input",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3480,
+        1920
+      ],
+      "id": "bcad8633-5693-475f-b7f9-bc4e646a8fe2",
+      "name": "User Input Random"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92307ca5-e2f3-4810-8d53-f2427428f4c5",
+              "name": "User_Input",
+              "value": "={{ $('Telegram Webhook').item.json.body.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3200,
+        2140
+      ],
+      "id": "7e3e526b-ffa3-46a1-b422-bf9fb22dda35",
+      "name": "User Input Telegram"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "92307ca5-e2f3-4810-8d53-f2427428f4c5",
+              "name": "Prompt_Corrected",
+              "value": "={{ $json.message.content.replace(/[\"'«»“”‘’`]/g, '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3740,
+        2140
+      ],
+      "id": "ada58cda-7575-4f0e-9aa5-a7ee39008760",
+      "name": "Prompt Corrected"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Tokens And Accounts').item.json.Bot_Token }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{ $('User Info').item.json.Chat_ID }}\",\n  \"text\": \"Установлен новый формат фото - {{ $json['Aspect Ratio'] }}\",\n  \"reply_markup\": {\n    \"keyboard\": [\n      [\n        \"Формат фото\"\n      ],\n      [\n        \"Случайный стиль\"\n      ]\n    ],\n    \"resize_keyboard\": true,\n    \"one_time_keyboard\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        1120
+      ],
+      "id": "e54f0054-5cdf-4f33-bff6-c48648ce18cc",
+      "name": "Send Telegram with Reply Keyboard2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Selected Tool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TG Instruction": {
+      "main": [
+        [
+          {
+            "node": "Collect Photos For Avatar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Info": {
+      "main": [
+        [
+          {
+            "node": "Tokens And Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo Type": {
+      "main": [
+        [
+          {
+            "node": "Photo and Massive IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo and Massive IDs": {
+      "main": [
+        [
+          {
+            "node": "Get Photo IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Media & Photo ID": {
+      "main": [
+        [
+          {
+            "node": "TG Instruction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Generation Start": {
+      "main": [
+        [
+          {
+            "node": "Randomizer 10000",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Push ZIP to Replicate": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Training ID": {
+      "main": [
+        [
+          {
+            "node": "Train A Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Train A Model": {
+      "main": [
+        [
+          {
+            "node": "Get Result Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compression1": {
+      "main": [
+        [
+          {
+            "node": "Push ZIP to Replicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Binary Files": {
+      "main": [
+        [
+          {
+            "node": "Compression1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event Type": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Callback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Photo Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Add Model To User",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Result Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send Photo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Photo 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Image Generation": {
+      "main": [
+        [
+          {
+            "node": "Get Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo Type2": {
+      "main": [
+        [
+          {
+            "node": "Ask To Set Format",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Telegram with Reply Keyboard1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Send Telegram with Reply Keyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Callback": {
+      "main": [
+        [
+          {
+            "node": "Media & Photo ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Aspect Ratio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Prompt Corrected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User Information": {
+      "main": [
+        [
+          {
+            "node": "Create Container Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Container Model": {
+      "main": [
+        [
+          {
+            "node": "Get Training ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram with Reply Keyboard": {
+      "main": [
+        [
+          {
+            "node": "User Input Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram with Reply Keyboard1": {
+      "main": [
+        [
+          {
+            "node": "Random Words",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Model To User": {
+      "main": [
+        [
+          {
+            "node": "Send Model Trained",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End Append Photo To Avatar Massive": {
+      "main": [
+        [
+          {
+            "node": "Send Generation Start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Result Model": {
+      "main": [
+        [
+          {
+            "node": "Wait For Model To Be Generated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Type": {
+      "main": [
+        [
+          {
+            "node": "Person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Aspect Ratio": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram with Reply Keyboard2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Add User 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Selected Tool": {
+      "main": [
+        [
+          {
+            "node": "Event Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply To Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event Type Main": {
+      "main": [
+        [
+          {
+            "node": "Media ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask Select Model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tool Selected",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Message2": {
+      "main": [
+        [
+          {
+            "node": "Get Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Media ": {
+      "main": [
+        [
+          {
+            "node": "Start Message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Selected": {
+      "main": [
+        [
+          {
+            "node": "Selected Tool Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Selected Tool Switch": {
+      "main": [
+        [
+          {
+            "node": "Tool Var",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tool Var1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Var": {
+      "main": [
+        [
+          {
+            "node": "Set Current Tool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Var1": {
+      "main": [
+        [
+          {
+            "node": "Set Current Tool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Current Tool": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Webhook": {
+      "main": [
+        [
+          {
+            "node": "User Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Photo To Avatar Massive": {
+      "main": [
+        []
+      ]
+    },
+    "Get Users": {
+      "main": [
+        [
+          {
+            "node": "User Not Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Not Exists?": {
+      "main": [
+        [
+          {
+            "node": "Add User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Table Photos Temp": {
+      "main": [
+        []
+      ]
+    },
+    "Get Photo IDs": {
+      "main": [
+        [
+          {
+            "node": "9 Images?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Last Photo To Avatar Massive": {
+      "main": [
+        [
+          {
+            "node": "End Append Photo To Avatar Massive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9 Images?": {
+      "main": [
+        [
+          {
+            "node": "Append Last Photo To Avatar Massive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Photo To Avatar Massive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Photo IDs Rows": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Combine Binary Files",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Old IDs Rows In Table by User_ID ": {
+      "main": [
+        []
+      ]
+    },
+    "Get Photos": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Model Trained": {
+      "main": [
+        [
+          {
+            "node": "Delete Old IDs Rows In Table by User_ID ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tokens And Accounts": {
+      "main": [
+        [
+          {
+            "node": "Event Type Main",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Model To Be Generated": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Photo": {
+      "main": [
+        []
+      ]
+    },
+    "Randomizer 10000": {
+      "main": [
+        [
+          {
+            "node": "Lora Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Person": {
+      "main": [
+        [
+          {
+            "node": "Photo Type2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random Words": {
+      "main": [
+        [
+          {
+            "node": "User Input Random",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Transform Binary Into Base 64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Moondream": {
+      "main": [
+        [
+          {
+            "node": "Wait Image Analize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform Binary Into Base 64": {
+      "main": [
+        [
+          {
+            "node": "Moondream",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Image Analize": {
+      "main": [
+        [
+          {
+            "node": "Get Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Description": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Get User Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Create Person Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lora Name": {
+      "main": [
+        [
+          {
+            "node": "Get Photo IDs Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Person Description": {
+      "main": [
+        [
+          {
+            "node": "Add User Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add User Description": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "User Input Telegram": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Input Random": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt Corrected": {
+      "main": [
+        [
+          {
+            "node": "Start Image Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "23dfbd74-b208-4716-8d82-ae35e8eaec20",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2b9f809aae8dcc8887a9c5c31afdbcffd252cba26ca3c4974c402340bc736599"
+  },
+  "id": "QL8B0vv2EkL5SrLO",
+  "tags": []
+}

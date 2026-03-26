@@ -1,0 +1,3173 @@
+{
+  "name": "My workflow 12",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Set Telegram, VK').item.json.Post_Telegram_ID }}",
+        "file": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.video.file_id }}",
+        "additionalFields": {
+          "caption": "={{ $json.Post_Text_Formated_Short }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        540,
+        2660
+      ],
+      "id": "025cf5e1-007f-4aa7-b104-db6ed9d94989",
+      "name": "Post Video",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "94c7cc53-8107-4841-b85f-d33c339c6183"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text Post"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "39b2ede6-2bba-4f60-af7b-e5d1e722b470",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.photo }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "array",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photo  Post"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "64cc19ca-6839-4996-8131-66a1213a6129",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.video }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Video Post"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1440,
+        380
+      ],
+      "id": "7bc32008-31b7-47d7-bb44-7a5fccccb2d3",
+      "name": "Trigger Type"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "64cc19ca-6839-4996-8131-66a1213a6129",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_markup }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Ask To Post"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1931e6d0-4c5a-4d12-a493-f8898cbd99d5",
+                    "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_markup }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "object",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Callback"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -2480,
+        480
+      ],
+      "id": "ef8787b2-49fd-4c91-bce3-40f910607fc1",
+      "name": "Confirm Posting"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ee83c439-3706-4fed-8556-5869db30fa5c",
+              "name": "Post_Telegram_ID",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "5b7b2998-b9fc-4650-871b-1a1ed61bdfb9",
+              "name": "Bot_Token",
+              "value": "=",
+              "type": "string"
+            },
+            {
+              "id": "48d589d8-a32b-4d06-bbf4-3c7f2f435726",
+              "name": "VK_Group_Token",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c25211c1-c9ee-4312-8f45-e52955459d58",
+              "name": "VK_User_Token",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cf4484b3-7b1f-4074-9dff-0ea9d41baa8c",
+              "name": "VK_Group_ID",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2700,
+        480
+      ],
+      "id": "785b921f-7a51-45b4-a3ca-8b9f4bc16a1f",
+      "name": "Set Telegram, VK"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.message.chat.id }}",
+        "text": "=Это сообщение будет отправлено в подходящие социальные сети 🚀",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Подтвердить",
+                    "additionalFields": {
+                      "callback_data": "Send"
+                    }
+                  },
+                  {
+                    "text": "Отменить",
+                    "additionalFields": {
+                      "callback_data": "Cancel"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "reply_to_message_id": "={{ $('Telegram Webhook').item.json.body.message.message_id }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2260,
+        380
+      ],
+      "id": "3b617dc6-5ffc-4632-8de5-f766f85d9fd5",
+      "name": "Ask To Post",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Set Telegram, VK').item.json.Post_Telegram_ID }}",
+        "file": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.photo.slice(-1)[0]['file_id']}}",
+        "additionalFields": {
+          "caption": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.caption }}"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        1100
+      ],
+      "id": "47514aa1-aa3d-4e2f-96df-d4b1ef3159ea",
+      "name": "Post Photo",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "=https://api.vk.com/method/photos.getWallUploadServer?access_token={{ $('Set Telegram, VK').item.json.VK_User_Token }}&v=5.199\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -280,
+        1300
+      ],
+      "id": "1a802b83-21ac-4dcd-9568-0450ae6b8859",
+      "name": "Получить ссылку на сервер загрузки"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Получить ссылку на сервер загрузки').item.json.response.upload_url }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "photo",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        100,
+        1300
+      ],
+      "id": "8a1833ca-003b-495f-90c7-ba4c6b38982f",
+      "name": "Upload Photo to VK"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.vk.com/method/photos.saveWallPhoto?photo={{ $json.photo }}&server={{ $json.server }}&hash={{ $json.hash }}&access_token={{ $('Set Telegram, VK').item.json.VK_User_Token }}&v=5.199",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        1300
+      ],
+      "id": "630f7d79-e8c2-4c07-a17e-89ecbee9e35f",
+      "name": "Save Wall Photo"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vk.com/method/wall.post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ -$('Set Telegram, VK').item.json.VK_Group_ID }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.caption }}"
+            },
+            {
+              "name": "from_group",
+              "value": "1"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Confirm Posting').item.json.VK_Group_Token }}"
+            },
+            {
+              "name": "v",
+              "value": "5.199"
+            },
+            {
+              "name": "=attachments",
+              "value": "=photo{{$json.response[0].owner_id}}_{{ $json.response[0].id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        1300
+      ],
+      "id": "637e267a-55bf-4fb8-98f5-98665000550e",
+      "name": "Send VK Post Photo"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.vk.com/method/video.save?access_token={{ $('Confirm Posting').item.json.VK_User_Token }}&group_id={{ $('Set Telegram, VK').item.json.VK_Group_ID }}&name={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.message_id }}&description=\"water\"&v=5.199",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        2860
+      ],
+      "id": "3c287f5d-006f-47f6-9c42-50316f47d393",
+      "name": "Получить ссылку на сервер загрузки1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Получить ссылку на сервер загрузки1').item.json.response.upload_url }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "video",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        320,
+        2860
+      ],
+      "id": "bfbe00ee-35f7-4f37-855d-a0f04cc00968",
+      "name": "Upload Video to VK"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vk.com/method/wall.post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ -$('Set Telegram, VK').item.json.VK_Group_ID }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.caption }}"
+            },
+            {
+              "name": "from_group",
+              "value": "1"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Confirm Posting').item.json.VK_Group_Token }}"
+            },
+            {
+              "name": "v",
+              "value": "5.199"
+            },
+            {
+              "name": "=attachments",
+              "value": "=video{{ $json.owner_id }}_{{ $json.video_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        2860
+      ],
+      "id": "5dcec9f6-e142-4997-89e8-880855511abf",
+      "name": "Send VK Post Video"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "64286a05-2c37-44ed-8368-7ddabe875584",
+              "leftValue": "={{ $('Telegram Webhook').item.json.body.callback_query.data }}",
+              "rightValue": "Send",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2040,
+        580
+      ],
+      "id": "9a9021be-c523-4a59-9c9b-dc4816fe4504",
+      "name": "Send?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('Set Telegram, VK').item.json.Bot_Token }}/answerCallbackQuery",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"callback_query_id\": \"{{ $('Telegram Webhook').item.json.body.callback_query.id }}\",\n  \"text\": \"\",\n  \"show_alert\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2260,
+        580
+      ],
+      "id": "8b85287f-8f61-4a8c-9fcf-bc9cee1a78a4",
+      "name": "End Callback",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"Blotato-API\": \"\",\n  \"Instagram\": \"1786\",\n  \"Pinterest\": \"123\",\n  \"Pinterest-Board-id\": \"123456789012345678\",\n  \"X\": \"1324\",\n  \"LinkedIN\": \"1482\",\n  \"LinkedIn-page-ID\": \"1234567\",\n  \"Threads\": \"541\",\n  \"FB-Account\": \"1809\",\n  \"FB_Page_1\": \"499403693261755\",\n  \"FB-Page-2\": \"1234567890123456\",\n  \"Youtube\": \"943\",\n  \"Tiktok\": \"2174\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2920,
+        480
+      ],
+      "id": "124b43ba-8605-4250-b183-ade26ea38221",
+      "name": "Blotato Connections"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.LinkedIN }}\",\n    \"content\": {\n      \"text\": {{ $('Set Post Text Formated').item.json.Post_Text_Formated }},\n      \"mediaUrls\": [],\n      \"platform\": \"linkedin\"\n    },\n    \"target\": {\n      \"targetType\": \"linkedin\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        160
+      ],
+      "id": "d81d5fa8-288d-4ecc-8ed9-6b106cd2d807",
+      "name": "LinkedIn Text"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.X }}\",\n    \"content\": {\n      \"text\": {{ $('Set Post Text Formated').item.json.Post_Text_Formated }},\n      \"mediaUrls\": [],\n      \"platform\": \"twitter\"\n    },\n    \"target\": {\n      \"targetType\": \"twitter\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        -40
+      ],
+      "id": "262acdab-2233-4a42-9395-db56afe1c8ff",
+      "name": "Twitter Text"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Threads }}\",\n    \"content\": {\n      \"text\": {{ $('Set Post Text Formated').item.json.Post_Text_Formated }},\n      \"mediaUrls\": [],\n      \"platform\": \"threads\"\n    },\n    \"target\": {\n      \"targetType\": \"threads\",\n      \"replyControl\": \"everyone\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        360
+      ],
+      "id": "d5af717d-234b-460d-88e2-46340ed0f5e0",
+      "name": "Threads Text"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.photo.slice(-1)[0]['file_id']}}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        1300
+      ],
+      "id": "6b21a443-93bc-445b-b167-955fd0e1ba32",
+      "name": "Telegram1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.photo[0].file_id }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "=https://drive.google.com/drive/folders/1rzJw9Pq_Ao1KpoVmtDp6xvu2d642k1hM?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -940,
+        1880
+      ],
+      "id": "373eeccb-7786-4a51-ba4e-eea5e2c2e76c",
+      "name": "Upload to Google Drive"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.text }}{{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.caption }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1820,
+        380
+      ],
+      "id": "27adac39-52d1-4453-95df-e47621a1d197",
+      "name": "Set Post Text"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{$('Upload to Google Drive').item.json.id}}/permissions\n",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"role\": \"reader\",\n  \"type\": \"anyone\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -720,
+        1880
+      ],
+      "id": "6a4011d3-9295-4d24-a55b-475020bc00ee",
+      "name": "Set Reader Anyone"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/media",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $('Upload to Google Drive').item.json.webContentLink }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -500,
+        1880
+      ],
+      "id": "94771f3b-4302-4229-b389-d7091eb5a7e3",
+      "name": "Upload Photo To Blotato"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{$('Blotato Connections').item.json.LinkedIN}}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Photo To Blotato').item.json.url }}\"],\n      \"platform\": \"linkedin\"\n    },\n    \"target\": {\n      \"targetType\": \"linkedin\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        1720
+      ],
+      "id": "adcebb8a-c58b-4c07-81ce-5ccc36021cb5",
+      "name": "Linedin Post Photo"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json['FB-Account'] }}\",\n    \"content\": {\n      \"text\": {{ $('Set Post Text Formated').item.json.Post_Text_Formated }},\n      \"mediaUrls\": [\"{{ $json.url }}\"],\n      \"platform\": \"facebook\"\n    },\n    \"target\": {\n        \"targetType\": \"facebook\",\n        \"pageId\": \"{{ $('Blotato Connections').item.json.FB_Page_Erdman_AI }}\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        2120
+      ],
+      "id": "bd1975f0-5581-496d-a550-bf084091981d",
+      "name": "Facebook Post Photo"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated",
+              "value": "={{ JSON.stringify($json.Post_Text) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1640,
+        380
+      ],
+      "id": "83b80138-354d-4982-8871-27b8fb3a2950",
+      "name": "Set Post Text Formated"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Threads }}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Photo To Blotato').item.json.url }}\"],\n      \"platform\": \"threads\"\n    },\n    \"target\": {\n      \"targetType\": \"threads\",\n      \"replyControl\": \"everyone\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        2320
+      ],
+      "id": "3e3542b0-535c-4be0-ad42-8e0257bc3139",
+      "name": "Threads Post Photo"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 400 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 400 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        2320
+      ],
+      "id": "d6a11310-3587-4e67-a0c6-4e066ce3cad8",
+      "name": "OpenAI"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 200 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 200 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        1520
+      ],
+      "id": "b1946a63-1170-4470-8e75-03a3dbc826ff",
+      "name": "OpenAI1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{$('Blotato Connections').item.json.X}}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Photo To Blotato').item.json.url }}\"],\n      \"platform\": \"twitter\"\n    },\n    \"target\": {\n      \"targetType\": \"twitter\"\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        1520
+      ],
+      "id": "715b4bbd-8f39-494d-8c7f-1d6294b3ac98",
+      "name": "Twitter Post Photo"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vk.com/method/wall.post",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "owner_id",
+              "value": "={{ -$('Set Telegram, VK').item.json.VK_Group_ID }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.text }}"
+            },
+            {
+              "name": "from_group",
+              "value": "1"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Set Telegram, VK').item.json.VK_Group_Token }}"
+            },
+            {
+              "name": "v",
+              "value": "5.199"
+            },
+            {
+              "name": "=attachments",
+              "value": "=photo{{$json.response[0].owner_id}}_{{ $json.response[0].id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -60,
+        760
+      ],
+      "id": "dd0f2103-7a63-44e7-bdc9-57958234346a",
+      "name": "VK Post Text"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Set Telegram, VK').item.json.Post_Telegram_ID }}",
+        "text": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        560
+      ],
+      "id": "d250c479-e460-4304-bead-b2679a2ad4ab",
+      "name": "Telegram Post Text",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.photo.slice(-1)[0]['file_id']}}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -720,
+        1640
+      ],
+      "id": "5acbad84-25ac-439f-90df-b0269e000dc4",
+      "name": "Get Photo",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.video.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        100,
+        2860
+      ],
+      "id": "cad672e1-c828-468d-85c2-c28a42e74205",
+      "name": "Get Video",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{$('Upload Video to Google Drive').item.json.id}}/permissions\n",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"role\": \"reader\",\n  \"type\": \"anyone\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -740,
+        3400
+      ],
+      "id": "a1b717f7-5d5e-46bb-a485-fd46031d91a7",
+      "name": "Set Reader Anyone1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -980,
+        2660
+      ],
+      "id": "fd241d56-1d7f-45e1-ba96-efd88df01b66",
+      "name": "Video Branch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -940,
+        1100
+      ],
+      "id": "a8db04dc-1d39-4f49-95c6-79cbec9ce299",
+      "name": "Photo Branch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -280,
+        360
+      ],
+      "id": "459752cf-ae63-4834-873a-5f516fd32fe2",
+      "name": "Text Branch"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.video.file_id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -740,
+        3160
+      ],
+      "id": "8cec31e0-9ddb-40f4-ba65-a7193455247a",
+      "name": "Get Video1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/media",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $('Upload Video to Google Drive').item.json.webContentLink }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -520,
+        3400
+      ],
+      "id": "ee365352-7381-4072-9d2e-06d986b3cc9c",
+      "name": "Upload Video To Blotato"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Telegram Webhook').item.json.body.callback_query.message.reply_to_message.video.file_id }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "=https://drive.google.com/drive/folders/1rzJw9Pq_Ao1KpoVmtDp6xvu2d642k1hM?usp=drive_link",
+          "mode": "url"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -960,
+        3400
+      ],
+      "id": "a3925c0e-3125-471c-8710-048d5f4826db",
+      "name": "Upload Video to Google Drive"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Instagram }}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Video To Blotato').item.json.url }}\"],\n      \"platform\": \"instagram\"\n    },\n    \"target\": {\n      \"targetType\": \"instagram\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        3080
+      ],
+      "id": "ad2a8f66-0879-468e-967f-bea312a24ce6",
+      "name": "Instagram Post Video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{$('Blotato Connections').item.json.LinkedIN}}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Video To Blotato').item.json.url }}\"],\n      \"platform\": \"linkedin\"\n    },\n    \"target\": {\n      \"targetType\": \"linkedin\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        3480
+      ],
+      "id": "a431dd9e-aba8-421d-9013-f7d81a5c5990",
+      "name": "LinkedIn Post Video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Tiktok }}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\n        \"{{ $('Upload Video To Blotato').item.json.url }}\"\n      ],\n      \"platform\": \"tiktok\"\n    },\n    \"target\": {\n      \"targetType\": \"tiktok\",\n      \"privacyLevel\": \"PUBLIC_TO_EVERYONE\",\n      \"disabledComments\": false,\n      \"disabledDuet\": false,\n      \"disabledStitch\": false,\n      \"isBrandedContent\": false,\n      \"isYourBrand\": false,\n      \"isAiGenerated\": true\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        3700
+      ],
+      "id": "a35c27f5-4bee-4034-a7ea-f1205831b735",
+      "name": "Tiktok Post Video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Youtube }}\",\n    \"content\": {\n      \"text\": {{ $('Set Post Text Formated').item.json.Post_Text_Formated }},\n      \"mediaUrls\": [\"{{ $('Upload Video To Blotato').item.json.url }}\"],\n      \"platform\": \"youtube\"\n    },\n    \"target\": {\n      \"targetType\": \"youtube\",\n      \"title\": {{ $json.Post_Text_Formated_Short }},\n      \"privacyStatus\": \"public\",\n      \"shouldNotifySubscribers\": false\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        3920
+      ],
+      "id": "f7f962f3-4cc7-4a95-b7c0-fb2952f3f004",
+      "name": "Youtube Post Video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{$('Blotato Connections').item.json.Instagram}}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Photo To Blotato').item.json.url }}\"],\n      \"platform\": \"instagram\"\n    },\n    \"target\": {\n      \"targetType\": \"instagram\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        1920
+      ],
+      "id": "77fc1c1f-5a74-4227-9e8f-783c35515a34",
+      "name": "Instagram Post Photo"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 400 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 400 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        4140
+      ],
+      "id": "60ee96f0-9160-46ab-b201-fa4bfbc83a02",
+      "name": "OpenAI2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{ $('Blotato Connections').item.json.Threads }}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Video To Blotato').item.json.url }}\"],\n      \"platform\": \"threads\"\n    },\n    \"target\": {\n      \"targetType\": \"threads\",\n      \"replyControl\": \"everyone\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        4140
+      ],
+      "id": "d3c51249-36ee-45c3-985c-7aff02d25eb9",
+      "name": "Threads Post Video1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 200 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 200 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        3280
+      ],
+      "id": "0b3bd31f-3827-455a-9678-b596c514d9d3",
+      "name": "OpenAI3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "social-media-api-key",
+              "value": "={{ $('Blotato Connections').item.json['Blotato-API'] }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"post\": {\n    \"accountId\": \"{{$('Blotato Connections').item.json.X}}\",\n    \"content\": {\n      \"text\": {{ $json.Post_Text_Formated_Short }},\n      \"mediaUrls\": [\"{{ $('Upload Video To Blotato').item.json.url }}\"],\n      \"platform\": \"twitter\"\n    },\n    \"target\": {\n      \"targetType\": \"twitter\"\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        3280
+      ],
+      "id": "c2acc25c-e2e9-4976-b0d7-c34c7d844344",
+      "name": "Twitter Post Video"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 2900 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 2900 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        3480
+      ],
+      "id": "69737b89-530c-4e89-8976-db2e408b2afd",
+      "name": "OpenAI4"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сгенерируй тригерное название исходя из этого текста, длина - до 10 слов. Без кавычек, только текст.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        3920
+      ],
+      "id": "054b2ad9-b51e-4b8f-b819-c7bb306cf627",
+      "name": "OpenAI5"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 2900 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 2900 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        1720
+      ],
+      "id": "f440616f-829d-4461-8a40-3dce134a4da1",
+      "name": "OpenAI6"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 2000 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 2000 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        3080
+      ],
+      "id": "583fbaa4-ec9e-4547-a53e-a1607a7a1bc9",
+      "name": "OpenAI7"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 2000 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 2000 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        1920
+      ],
+      "id": "4c1b439e-ca79-4dc7-b048-a73e716c5f36",
+      "name": "OpenAI8"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Сократи текст до 2900 символов, сохраняя символы переноса строки и экранирования текста. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 2900 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        3700
+      ],
+      "id": "602aaeee-9303-4d66-85fc-ad42d89967d7",
+      "name": "OpenAI9"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в VK!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        2860
+      ],
+      "id": "dce865f2-696f-4fc1-a2a6-41870d303f92",
+      "name": "S VK",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Instagram!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        3080
+      ],
+      "id": "a40aa0f3-50f5-4020-b0fe-da24b46dfced",
+      "name": "S IG",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в X!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        3280
+      ],
+      "id": "78b34d60-ea5f-49f3-8423-dfeb5c190350",
+      "name": "S TW",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Linked IN!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        3480
+      ],
+      "id": "fc74272f-bfe3-4ad4-a54f-07ab00a5d465",
+      "name": "S LI",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в TikTok!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        3700
+      ],
+      "id": "97454641-aedf-4d80-96bd-c99857b039cb",
+      "name": "S TT",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Youtube!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        3920
+      ],
+      "id": "f95a1cc5-7e77-4ee4-b55a-ef5f7922be4f",
+      "name": "S YT",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Threads!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        4140
+      ],
+      "id": "81de7e67-493f-4fc5-b686-103745d1f65a",
+      "name": "S TH",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Telegram!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        2660
+      ],
+      "id": "9b83547a-9554-4ce2-a4cf-d70e8490bb30",
+      "name": "S TG",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Instagram!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        1920
+      ],
+      "id": "e9f35f97-466a-4e37-b9d8-f8347bbeac3e",
+      "name": "S IG1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в X!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        1520
+      ],
+      "id": "625ac00c-eb69-4cb8-ad4b-8bcbf743aebd",
+      "name": "S TW1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Linked IN!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        1720
+      ],
+      "id": "e45d76bc-7c28-4819-8035-6de60c67547e",
+      "name": "S LI1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Threads!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        2320
+      ],
+      "id": "0ee8cf2e-c66b-4c88-bfe5-1183eb4198bd",
+      "name": "S TH1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Telegram!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        1100
+      ],
+      "id": "2a0d4bfa-b790-4b97-be51-bf1dbaf5c9eb",
+      "name": "S TG1",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Facebook!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        2120
+      ],
+      "id": "7427eff8-b570-4119-a73e-ff3b0ded1080",
+      "name": "S FB",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в X!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        -40
+      ],
+      "id": "3da82fc5-e749-4353-b0ad-16d45de627ac",
+      "name": "S TW2",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Threads!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        360
+      ],
+      "id": "9f6f42b6-0b81-4476-bc27-4fe29b5a7178",
+      "name": "S TH2",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Telegram!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        560
+      ],
+      "id": "93c4877d-a654-4b2f-b27d-7e012328dbf4",
+      "name": "S TG2",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в VK!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        760
+      ],
+      "id": "97a0f0d6-d3d6-4ad4-884d-1fe664fb9ba6",
+      "name": "S VK1",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в Linked IN!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        160
+      ],
+      "id": "ac3bdcf8-8383-4ab8-8a2a-27e9c4be5135",
+      "name": "S LI2",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Webhook').item.json.body.callback_query.message.chat.id }}",
+        "text": "=Успешно отправлено в VK!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        760,
+        1300
+      ],
+      "id": "9788c99b-c5f0-4bf2-919d-68cb915c5ea2",
+      "name": "S VK2",
+      "webhookId": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $('Set Post Text').item.json.Post_Text }}"
+            },
+            {
+              "content": "=Искуссно сократи текст до 1000 символов, обязательно сохраняя только символы переноса строки. Если текста нет, отправь символ пробела. В ответ пиши только текст сокращенный результат до 1000 символов.",
+              "role": "system"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -60,
+        2660
+      ],
+      "id": "45ed49bf-51fb-43ac-846a-7330f95fed1a",
+      "name": "OpenAI10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ $json.message.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        2660
+      ],
+      "id": "f9ed0f05-bb4b-4f35-af69-70f3aa31efa4",
+      "name": "Format"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1520
+      ],
+      "id": "8609836c-ca9a-4502-8745-a27b81b3d7dc",
+      "name": "Format1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1720
+      ],
+      "id": "2fd0c83a-f8c3-460a-aad2-4a7b7cf7f2e2",
+      "name": "Format2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1920
+      ],
+      "id": "c59a814b-6324-46b5-ab8e-fe185a6a969d",
+      "name": "Format3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        2320
+      ],
+      "id": "b717fd2c-7f8a-460a-be25-ba0230002e2c",
+      "name": "Format4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        3080
+      ],
+      "id": "621c41db-d733-4cd8-b702-fddd8db3046a",
+      "name": "Format5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        3280
+      ],
+      "id": "5a0684a9-cd92-4489-be59-b00d8c3fff0f",
+      "name": "Format6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        3480
+      ],
+      "id": "b73917b4-420c-4670-87b8-79ef1f9a6b44",
+      "name": "Format7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        3700
+      ],
+      "id": "b6dae632-9006-49c5-9141-241b5fc31a86",
+      "name": "Format8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        3920
+      ],
+      "id": "e01f0b77-b0c5-45c1-8016-3f668593e2b5",
+      "name": "Format9"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8d2a2b9-8523-496e-9e31-0e0a12274098",
+              "name": "Post_Text_Formated_Short",
+              "value": "={{ JSON.stringify($json.message.content) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        4140
+      ],
+      "id": "6d136e4b-0f14-4c1a-ad04-17d5e086a102",
+      "name": "Format10"
+    },
+    {
+      "parameters": {
+        "content": "Процесс работает только с 1 вложением Фото или видео",
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3220,
+        220
+      ],
+      "id": "17b5109e-06b2-48ea-98a0-5ccc1f6978a2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Поставьте сюда Webhook и назовите его Telegram Webhook",
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3220,
+        460
+      ],
+      "id": "87178eb3-6232-4d9e-932e-54042a6e84b0",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Post Video": {
+      "main": [
+        [
+          {
+            "node": "S TG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Type": {
+      "main": [
+        [
+          {
+            "node": "Text Branch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Photo Branch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Video Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm Posting": {
+      "main": [
+        [
+          {
+            "node": "Ask To Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "End Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Telegram, VK": {
+      "main": [
+        [
+          {
+            "node": "Confirm Posting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Получить ссылку на сервер загрузки": {
+      "main": [
+        [
+          {
+            "node": "Telegram1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Photo to VK": {
+      "main": [
+        [
+          {
+            "node": "Save Wall Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Wall Photo": {
+      "main": [
+        [
+          {
+            "node": "Send VK Post Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send VK Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S VK2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Получить ссылку на сервер загрузки1": {
+      "main": [
+        [
+          {
+            "node": "Get Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video to VK": {
+      "main": [
+        [
+          {
+            "node": "Send VK Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send VK Post Video": {
+      "main": [
+        [
+          {
+            "node": "S VK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send?": {
+      "main": [
+        [
+          {
+            "node": "Set Post Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End Callback": {
+      "main": [
+        [
+          {
+            "node": "Send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blotato Connections": {
+      "main": [
+        [
+          {
+            "node": "Set Telegram, VK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram1": {
+      "main": [
+        [
+          {
+            "node": "Upload Photo to VK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Set Reader Anyone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Post Text": {
+      "main": [
+        [
+          {
+            "node": "Set Post Text Formated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Reader Anyone": {
+      "main": [
+        [
+          {
+            "node": "Upload Photo To Blotato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Photo To Blotato": {
+      "main": [
+        [
+          {
+            "node": "Facebook Post Photo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Post Text Formated": {
+      "main": [
+        [
+          {
+            "node": "Trigger Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Format4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI1": {
+      "main": [
+        [
+          {
+            "node": "Format1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VK Post Text": {
+      "main": [
+        [
+          {
+            "node": "S VK1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Post Text": {
+      "main": [
+        [
+          {
+            "node": "S TG2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Photo": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video": {
+      "main": [
+        [
+          {
+            "node": "Upload Video to VK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Reader Anyone1": {
+      "main": [
+        [
+          {
+            "node": "Upload Video To Blotato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Branch": {
+      "main": [
+        [
+          {
+            "node": "Get Video1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Получить ссылку на сервер загрузки1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo Branch": {
+      "main": [
+        [
+          {
+            "node": "Post Photo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Photo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Получить ссылку на сервер загрузки",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Branch": {
+      "main": [
+        [
+          {
+            "node": "Telegram Post Text",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "VK Post Text",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Twitter Text",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "LinkedIn Text",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Threads Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video1": {
+      "main": [
+        [
+          {
+            "node": "Upload Video to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video To Blotato": {
+      "main": [
+        [
+          {
+            "node": "OpenAI2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video to Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Set Reader Anyone1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI2": {
+      "main": [
+        [
+          {
+            "node": "Format10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI3": {
+      "main": [
+        [
+          {
+            "node": "Format6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI4": {
+      "main": [
+        [
+          {
+            "node": "Format7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI5": {
+      "main": [
+        [
+          {
+            "node": "Format9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI6": {
+      "main": [
+        [
+          {
+            "node": "Format2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI7": {
+      "main": [
+        [
+          {
+            "node": "Format5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI8": {
+      "main": [
+        [
+          {
+            "node": "Format3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI9": {
+      "main": [
+        [
+          {
+            "node": "Format8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Post Video": {
+      "main": [
+        [
+          {
+            "node": "S IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter Post Video": {
+      "main": [
+        [
+          {
+            "node": "S TW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Post Video": {
+      "main": [
+        [
+          {
+            "node": "S LI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tiktok Post Video": {
+      "main": [
+        [
+          {
+            "node": "S TT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Youtube Post Video": {
+      "main": [
+        [
+          {
+            "node": "S YT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Threads Post Video1": {
+      "main": [
+        [
+          {
+            "node": "S TH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S TG1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S TW1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Linedin Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S LI1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S IG1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Threads Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S TH1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Post Photo": {
+      "main": [
+        [
+          {
+            "node": "S FB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Threads Text": {
+      "main": [
+        [
+          {
+            "node": "S TH2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn Text": {
+      "main": [
+        [
+          {
+            "node": "S LI2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter Text": {
+      "main": [
+        [
+          {
+            "node": "S TW2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI10": {
+      "main": [
+        [
+          {
+            "node": "Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format": {
+      "main": [
+        [
+          {
+            "node": "Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format1": {
+      "main": [
+        [
+          {
+            "node": "Twitter Post Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format2": {
+      "main": [
+        [
+          {
+            "node": "Linedin Post Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format3": {
+      "main": [
+        [
+          {
+            "node": "Instagram Post Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format4": {
+      "main": [
+        [
+          {
+            "node": "Threads Post Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format5": {
+      "main": [
+        [
+          {
+            "node": "Instagram Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format6": {
+      "main": [
+        [
+          {
+            "node": "Twitter Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format7": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format8": {
+      "main": [
+        [
+          {
+            "node": "Tiktok Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format9": {
+      "main": [
+        [
+          {
+            "node": "Youtube Post Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format10": {
+      "main": [
+        [
+          {
+            "node": "Threads Post Video1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "adbb7a9d9745c715d402dbda97918c4631079cafb6a29b8418804c5081484062"
+  },
+  "tags": []
+}
